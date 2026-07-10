@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
     <!-- Immediate Theme & Direction Initialization to prevent Flash/Layout Shift -->
     <script>
-        (function() {
+        (function () {
             const savedTheme = sessionStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
             const savedDir = sessionStorage.getItem('dir');
@@ -16,17 +17,20 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Learn about AeroFly Indoor Skydiving, our state-of-the-art vertical wind tunnel, and our world-class certified instructors.">
+    <meta name="description"
+        content="Learn about AeroFly Indoor Skydiving, our state-of-the-art vertical wind tunnel, and our world-class certified instructors.">
     <title>About Us | AeroFly Indoor Skydiving</title>
-    
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
+
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
@@ -36,6 +40,7 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
+
 <body>
 
     <!-- Header / Navbar -->
@@ -45,7 +50,7 @@
                 <i class="bi bi-wind me-2 fs-3 text-primary"></i>
                 <span class="fs-4 fw-bold text-gradient">AeroFly</span>
             </a>
-            
+
             <div class="nav-controls d-flex order-xl-last align-items-center">
                 <button id="theme-toggle" class="btn btn-icon me-2" aria-label="Toggle Theme">
                     <i class="bi bi-sun-fill"></i>
@@ -54,24 +59,28 @@
                     RTL
                 </button>
                 <a href="login.html" class="btn btn-primary d-none d-xl-inline-flex px-4 fw-bold">Login</a>
-                <button class="navbar-toggler d-xl-none ms-2 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle Navigation">
+                <button class="navbar-toggler d-xl-none ms-2 shadow-none" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" aria-label="Toggle Navigation">
                     <i class="bi bi-list fs-3"></i>
                 </button>
             </div>
 
-            <div class="offcanvas offcanvas-end glass-offcanvas" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel" data-bs-backdrop="true" data-bs-scroll="false">
+            <div class="offcanvas offcanvas-end glass-offcanvas" tabindex="-1" id="offcanvasNavbar"
+                aria-labelledby="offcanvasNavbarLabel" data-bs-backdrop="true" data-bs-scroll="false">
                 <div class="offcanvas-header border-bottom border-dark">
                     <h5 class="offcanvas-title d-flex align-items-center" id="offcanvasNavbarLabel">
                         <i class="bi bi-wind me-2 fs-3 text-primary"></i>
                         <span class="fs-4 fw-bold text-gradient">AeroFly</span>
                     </h5>
-                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
                 </div>
                 <div class="offcanvas-body">
                     <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
                         <li class="nav-item mx-2"><a class="nav-link fw-medium" href="index.html">Home</a></li>
                         <li class="nav-item mx-2"><a class="nav-link fw-medium" href="home-2.html">Home 2</a></li>
-                        <li class="nav-item mx-2"><a class="nav-link active fw-medium" aria-current="page" href="about.html">About</a></li>
+                        <li class="nav-item mx-2"><a class="nav-link active fw-medium" aria-current="page"
+                                href="about.html">About</a></li>
                         <li class="nav-item mx-2"><a class="nav-link fw-medium" href="services.html">Services</a></li>
                         <li class="nav-item mx-2"><a class="nav-link fw-medium" href="pricing.html">Packages</a></li>
                         <li class="nav-item mx-2"><a class="nav-link fw-medium" href="gallery.html">Gallery</a></li>
@@ -88,12 +97,15 @@
     <!-- Page Hero -->
     <section class="page-hero pt-10 pb-5 position-relative overflow-hidden">
         <div class="hero-video-wrapper">
-            <div class="video-overlay" style="background: linear-gradient(180deg, rgba(17, 17, 17, 0.9) 0%, rgba(17, 17, 17, 0.7) 100%);"></div>
+            <div class="video-overlay"
+                style="background: linear-gradient(180deg, rgba(17, 17, 17, 0.9) 0%, rgba(17, 17, 17, 0.7) 100%);">
+            </div>
             <img src="assets/images/about_hero_bg.png" alt="About Us Background" class="hero-bg-img">
         </div>
         <div class="container position-relative z-1 pt-5 text-center">
             <h1 class="display-3 fw-bold mb-3">Our <span class="text-gradient">Story</span></h1>
-            <p class="lead text-light-muted max-w-2xl mx-auto">Pioneering the future of human flight through cutting-edge technology and a passion for adrenaline.</p>
+            <p class="lead text-light-muted max-w-2xl mx-auto">Pioneering the future of human flight through
+                cutting-edge technology and a passion for adrenaline.</p>
         </div>
     </section>
 
@@ -107,23 +119,28 @@
             <div class="row align-items-center g-5">
                 <div class="col-lg-6 reveal-left">
                     <div class="position-relative">
-                        <img src="assets/images/hero_wind_tunnel.png" alt="Wind Tunnel Tech" class="img-fluid rounded-4 shadow-xl w-100 object-fit-cover" style="height: 500px;">
-                        <div class="position-absolute bottom-0 start-0 m-4 p-4 bg-dark border border-secondary rounded-4 shadow-lg" style="max-width: 250px;">
-                            <h3 class="display-5 text-white fw-bold mb-0">160</h3>
-                            <p class="mb-0 text-accent fw-medium">MPH Top Speed</p>
+                        <img src="assets/images/about2.jfif" alt="Wind Tunnel Tech"
+                            class="img-fluid rounded-4 shadow-xl w-100 object-fit-cover" style="height: 500px;">
+                        <div class="position-absolute bottom-0 start-0 m-4 p-4 bg-dark border border-secondary rounded-4 shadow-lg"
+                            style="max-width: 250px;">
+                            <h5 class="mb-0 fw-bold text-white">160 MPH</h5>
+                            <p class="mb-0 text-accent fw-medium">Top Speed</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-6 ps-lg-5 reveal-right">
-                    <p class="mb-4 text-light-muted fs-5">AeroFly was founded on a simple principle: everyone should experience the joy of flight. Our vertical wind tunnel (VWT) represents the pinnacle of aerodynamic engineering.</p>
-                    
+                    <p class="mb-4 text-light-muted fs-5">AeroFly was founded on a simple principle: everyone should
+                        experience the joy of flight. Our vertical wind tunnel (VWT) represents the pinnacle of
+                        aerodynamic engineering.</p>
+
                     <div class="row g-4 mb-5">
                         <div class="col-sm-6">
                             <div class="d-flex align-items-start">
                                 <i class="bi bi-fan fs-2 text-primary me-3"></i>
                                 <div>
                                     <h5 class="fw-bold text-white mb-2">4x Axial Fans</h5>
-                                    <p class="text-light-muted small mb-0">Powered by massive electric motors generating over 1,500 horsepower.</p>
+                                    <p class="text-light-muted small mb-0">Powered by massive electric motors generating
+                                        over 1,500 horsepower.</p>
                                 </div>
                             </div>
                         </div>
@@ -132,12 +149,15 @@
                                 <i class="bi bi-shield-check fs-2 text-primary me-3"></i>
                                 <div>
                                     <h5 class="fw-bold text-white mb-2">Closed-Loop</h5>
-                                    <p class="text-light-muted small mb-0">Recirculating air system ensures perfect temperature and smooth airflow.</p>
+                                    <p class="text-light-muted small mb-0">Recirculating air system ensures perfect
+                                        temperature and smooth airflow.</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <p class="text-light-muted">Unlike skydiving from an airplane, our tunnel provides a strictly controlled environment. Air is pushed up through the flight chamber grid, creating a wall-to-wall cushion of air that supports your body weight perfectly.</p>
+                    <p class="text-light-muted">Unlike skydiving from an airplane, our tunnel provides a strictly
+                        controlled environment. Air is pushed up through the flight chamber grid, creating a
+                        wall-to-wall cushion of air that supports your body weight perfectly.</p>
                 </div>
             </div>
         </div>
@@ -149,29 +169,41 @@
             <div class="text-center mb-5 pb-3 reveal-up">
                 <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">Academy progression</h6>
                 <h2 class="display-4 fw-bold">Training roadmap & levels</h2>
-                <p class="text-light-muted max-w-800 mx-auto mt-2">Discover how AeroFly Academy takes you from zero experience to a professional freefly master.</p>
+                <p class="text-light-muted max-w-800 mx-auto mt-2">Discover how AeroFly Academy takes you from zero
+                    experience to a professional freefly master.</p>
             </div>
-            
+
             <div class="timeline-roadmap mt-5">
                 <!-- Level 1 -->
                 <div class="row g-4 align-items-center position-relative mb-5">
                     <div class="col-md-5 order-md-1 text-md-end pe-md-5">
-                        <div class="p-4 rounded-4 glass-card roadmap-card border border-secondary text-start text-md-end">
+                        <div
+                            class="p-4 rounded-4 glass-card roadmap-card border border-secondary text-start text-md-end">
                             <span class="badge badge-accent mb-2">Level 1</span>
                             <h4 class="fw-bold text-white mb-3">Belly Flight Basics</h4>
-                            <p class="text-light-muted mb-0">Learn stable body positioning, basic hand signals, and how to execute controlled turns and height variations.</p>
+                            <p class="text-light-muted mb-0">Learn stable body positioning, basic hand signals, and how
+                                to execute controlled turns and height variations.</p>
                         </div>
                     </div>
                     <div class="col-md-2 order-md-2 d-flex justify-content-center">
-                        <div class="roadmap-step-circle rounded-circle d-flex align-items-center justify-content-center fw-bold text-primary fs-4">01</div>
+                        <div
+                            class="roadmap-step-circle rounded-circle d-flex align-items-center justify-content-center fw-bold text-primary fs-4">
+                            01</div>
                     </div>
                     <div class="col-md-5 order-md-3 ps-md-5">
                         <div class="p-4 bg-dark rounded-4 border border-secondary">
-                            <h6 class="text-primary fw-bold mb-2"><i class="bi bi-clock me-2"></i>Time Required: 1-2 Hours</h6>
+                            <h6 class="text-primary fw-bold mb-2"><i class="bi bi-clock me-2"></i>Time Required: 1-2
+                                Hours</h6>
                             <ul class="list-unstyled mb-0 text-light-muted">
-                                <li class="d-flex align-items-start mb-2"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Neutral belly position</span></li>
-                                <li class="d-flex align-items-start mb-2"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Forward & backward motion</span></li>
-                                <li class="d-flex align-items-start mb-0"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>360-degree turns</span></li>
+                                <li class="d-flex align-items-start mb-2"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Neutral belly
+                                        position</span></li>
+                                <li class="d-flex align-items-start mb-2"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Forward &
+                                        backward motion</span></li>
+                                <li class="d-flex align-items-start mb-0"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>360-degree
+                                        turns</span></li>
                             </ul>
                         </div>
                     </div>
@@ -183,19 +215,29 @@
                         <div class="p-4 rounded-4 glass-card roadmap-card border border-secondary">
                             <span class="badge badge-accent mb-2">Level 2</span>
                             <h4 class="fw-bold text-white mb-3">Back Flying & Transitions</h4>
-                            <p class="text-light-muted mb-0">Discover the freedom of flying on your back. Build the muscle memory to safely flip between belly and back flying.</p>
+                            <p class="text-light-muted mb-0">Discover the freedom of flying on your back. Build the
+                                muscle memory to safely flip between belly and back flying.</p>
                         </div>
                     </div>
                     <div class="col-md-2 order-md-2 d-flex justify-content-center">
-                        <div class="roadmap-step-circle rounded-circle d-flex align-items-center justify-content-center fw-bold text-primary fs-4">02</div>
+                        <div
+                            class="roadmap-step-circle rounded-circle d-flex align-items-center justify-content-center fw-bold text-primary fs-4">
+                            02</div>
                     </div>
                     <div class="col-md-5 order-md-1 text-md-end pe-md-5">
                         <div class="p-4 bg-dark rounded-4 border border-secondary text-start">
-                            <h6 class="text-primary fw-bold mb-2"><i class="bi bi-clock me-2"></i>Time Required: 5-8 Hours</h6>
+                            <h6 class="text-primary fw-bold mb-2"><i class="bi bi-clock me-2"></i>Time Required: 5-8
+                                Hours</h6>
                             <ul class="list-unstyled mb-0 text-light-muted">
-                                <li class="d-flex align-items-start mb-2"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Stable back flying posture</span></li>
-                                <li class="d-flex align-items-start mb-2"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Belly-to-back transition loops</span></li>
-                                <li class="d-flex align-items-start mb-0"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Air-docking with partner</span></li>
+                                <li class="d-flex align-items-start mb-2"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Stable back
+                                        flying posture</span></li>
+                                <li class="d-flex align-items-start mb-2"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Belly-to-back
+                                        transition loops</span></li>
+                                <li class="d-flex align-items-start mb-0"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Air-docking
+                                        with partner</span></li>
                             </ul>
                         </div>
                     </div>
@@ -204,22 +246,33 @@
                 <!-- Level 3 -->
                 <div class="row g-4 align-items-center position-relative mb-5">
                     <div class="col-md-5 order-md-1 text-md-end pe-md-5">
-                        <div class="p-4 rounded-4 glass-card roadmap-card border border-secondary text-start text-md-end">
+                        <div
+                            class="p-4 rounded-4 glass-card roadmap-card border border-secondary text-start text-md-end">
                             <span class="badge badge-accent mb-2">Level 3</span>
                             <h4 class="fw-bold text-white mb-3">Vertical Dynamics (Head-Up)</h4>
-                            <p class="text-light-muted mb-0">Learn vertical flying. Suspended upright in a sitting position, requiring precise leg and arm air deflection.</p>
+                            <p class="text-light-muted mb-0">Learn vertical flying. Suspended upright in a sitting
+                                position, requiring precise leg and arm air deflection.</p>
                         </div>
                     </div>
                     <div class="col-md-2 order-md-2 d-flex justify-content-center">
-                        <div class="roadmap-step-circle rounded-circle d-flex align-items-center justify-content-center fw-bold text-primary fs-4">03</div>
+                        <div
+                            class="roadmap-step-circle rounded-circle d-flex align-items-center justify-content-center fw-bold text-primary fs-4">
+                            03</div>
                     </div>
                     <div class="col-md-5 order-md-3 ps-md-5">
                         <div class="p-4 bg-dark rounded-4 border border-secondary">
-                            <h6 class="text-primary fw-bold mb-2"><i class="bi bi-clock me-2"></i>Time Required: 15-20 Hours</h6>
+                            <h6 class="text-primary fw-bold mb-2"><i class="bi bi-clock me-2"></i>Time Required: 15-20
+                                Hours</h6>
                             <ul class="list-unstyled mb-0 text-light-muted">
-                                <li class="d-flex align-items-start mb-2"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Stable sit-fly positioning</span></li>
-                                <li class="d-flex align-items-start mb-2"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Upright speed carvings</span></li>
-                                <li class="d-flex align-items-start mb-0"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Vertical altitude control</span></li>
+                                <li class="d-flex align-items-start mb-2"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Stable sit-fly
+                                        positioning</span></li>
+                                <li class="d-flex align-items-start mb-2"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Upright speed
+                                        carvings</span></li>
+                                <li class="d-flex align-items-start mb-0"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Vertical
+                                        altitude control</span></li>
                             </ul>
                         </div>
                     </div>
@@ -231,19 +284,29 @@
                         <div class="p-4 rounded-4 glass-card roadmap-card border border-secondary">
                             <span class="badge badge-accent mb-2">Level 4</span>
                             <h4 class="fw-bold text-white mb-3">Pro Freeflying (Head-Down)</h4>
-                            <p class="text-light-muted mb-0">The ultimate level of flight control. Fly head-down, executing high-speed loops, carvings, and team choreography.</p>
+                            <p class="text-light-muted mb-0">The ultimate level of flight control. Fly head-down,
+                                executing high-speed loops, carvings, and team choreography.</p>
                         </div>
                     </div>
                     <div class="col-md-2 order-md-2 d-flex justify-content-center">
-                        <div class="roadmap-step-circle rounded-circle d-flex align-items-center justify-content-center fw-bold text-primary fs-4">04</div>
+                        <div
+                            class="roadmap-step-circle rounded-circle d-flex align-items-center justify-content-center fw-bold text-primary fs-4">
+                            04</div>
                     </div>
                     <div class="col-md-5 order-md-1 text-md-end pe-md-5">
                         <div class="p-4 bg-dark rounded-4 border border-secondary text-start">
-                            <h6 class="text-primary fw-bold mb-2"><i class="bi bi-clock me-2"></i>Time Required: 40+ Hours</h6>
+                            <h6 class="text-primary fw-bold mb-2"><i class="bi bi-clock me-2"></i>Time Required: 40+
+                                Hours</h6>
                             <ul class="list-unstyled mb-0 text-light-muted">
-                                <li class="d-flex align-items-start mb-2"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Head-down speed carving</span></li>
-                                <li class="d-flex align-items-start mb-2"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Multi-flyer coordination</span></li>
-                                <li class="d-flex align-items-start mb-0"><i class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Competitor-level acrobatics</span></li>
+                                <li class="d-flex align-items-start mb-2"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Head-down speed
+                                        carving</span></li>
+                                <li class="d-flex align-items-start mb-2"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Multi-flyer
+                                        coordination</span></li>
+                                <li class="d-flex align-items-start mb-0"><i
+                                        class="bi bi-check-circle-fill text-success me-2 mt-1"></i><span>Competitor-level
+                                        acrobatics</span></li>
                             </ul>
                         </div>
                     </div>
@@ -258,41 +321,51 @@
             <div class="text-center mb-5 pb-3 reveal-up">
                 <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">The Team</h6>
                 <h2 class="display-4 fw-bold">Meet Your Flight Crew</h2>
-                <p class="text-light-muted mx-auto max-w-2xl mt-3">Our IBA-certified instructors are professional skydivers, tunnel rats, and dedicated teachers who ensure your safety while maximizing your fun.</p>
+                <p class="text-light-muted mx-auto max-w-2xl mt-3">Our IBA-certified instructors are professional
+                    skydivers, tunnel rats, and dedicated teachers who ensure your safety while maximizing your fun.</p>
             </div>
-            
+
             <div class="row g-4 justify-content-center">
                 <!-- Team Member 1 -->
                 <div class="col-md-6 col-lg-4 reveal-up" style="transition-delay: 100ms;">
                     <div class="team-card text-center glass-card p-4 rounded-4 border-0 hover-lift h-100">
-                        <div class="mb-4 overflow-hidden rounded-circle mx-auto border border-primary p-1" style="width: 150px; height: 150px;">
-                            <img src="assets/images/crew_marcus.png" alt="Instructor Marcus Thorne" class="img-fluid rounded-circle w-100 h-100 object-fit-cover">
+                        <div class="mb-4 overflow-hidden rounded-circle mx-auto border border-primary p-1"
+                            style="width: 150px; height: 150px;">
+                            <img src="assets/images/crew_marcus.png" alt="Instructor Marcus Thorne"
+                                class="img-fluid rounded-circle w-100 h-100 object-fit-cover">
                         </div>
                         <h4 class="fw-bold text-white mb-1">Marcus Thorne</h4>
                         <p class="text-primary mb-3 fw-medium">Lead Instructor / Ex-Military</p>
-                        <p class="text-light-muted small mb-0">With over 5,000 airplane jumps and 1,000 hours of tunnel time, Marcus leads our safety protocol.</p>
+                        <p class="text-light-muted small mb-0">With over 5,000 airplane jumps and 1,000 hours of tunnel
+                            time, Marcus leads our safety protocol.</p>
                     </div>
                 </div>
                 <!-- Team Member 2 -->
                 <div class="col-md-6 col-lg-4 reveal-up" style="transition-delay: 200ms;">
                     <div class="team-card text-center glass-card p-4 rounded-4 border-0 hover-lift h-100">
-                        <div class="mb-4 overflow-hidden rounded-circle mx-auto border border-primary p-1" style="width: 150px; height: 150px;">
-                            <img src="assets/images/crew_elena.png" alt="Instructor Elena Rostova" class="img-fluid rounded-circle w-100 h-100 object-fit-cover">
+                        <div class="mb-4 overflow-hidden rounded-circle mx-auto border border-primary p-1"
+                            style="width: 150px; height: 150px;">
+                            <img src="assets/images/crew_elena.png" alt="Instructor Elena Rostova"
+                                class="img-fluid rounded-circle w-100 h-100 object-fit-cover">
                         </div>
                         <h4 class="fw-bold text-white mb-1">Elena Rostova</h4>
                         <p class="text-primary mb-3 fw-medium">Pro Flyer Coach</p>
-                        <p class="text-light-muted small mb-0">Former gymnast turned competitive dynamic flyer. Elena specializes in training our pro-flyer guests.</p>
+                        <p class="text-light-muted small mb-0">Former gymnast turned competitive dynamic flyer. Elena
+                            specializes in training our pro-flyer guests.</p>
                     </div>
                 </div>
                 <!-- Team Member 3 -->
                 <div class="col-md-6 col-lg-4 reveal-up" style="transition-delay: 300ms;">
                     <div class="team-card text-center glass-card p-4 rounded-4 border-0 hover-lift h-100">
-                        <div class="mb-4 overflow-hidden rounded-circle mx-auto border border-primary p-1" style="width: 150px; height: 150px;">
-                            <img src="assets/images/crew_david.png" alt="Instructor David Chen" class="img-fluid rounded-circle w-100 h-100 object-fit-cover">
+                        <div class="mb-4 overflow-hidden rounded-circle mx-auto border border-primary p-1"
+                            style="width: 150px; height: 150px;">
+                            <img src="assets/images/crew_david.png" alt="Instructor David Chen"
+                                class="img-fluid rounded-circle w-100 h-100 object-fit-cover">
                         </div>
                         <h4 class="fw-bold text-white mb-1">David Chen</h4>
                         <p class="text-primary mb-3 fw-medium">First-Time Flyer Specialist</p>
-                        <p class="text-light-muted small mb-0">David’s infectious energy and patience make him the perfect guide for nervous first-time flyers and kids.</p>
+                        <p class="text-light-muted small mb-0">David’s infectious energy and patience make him the
+                            perfect guide for nervous first-time flyers and kids.</p>
                     </div>
                 </div>
             </div>
@@ -301,11 +374,15 @@
 
     <!-- Call To Action -->
     <section class="py-10 position-relative cta-section overflow-hidden">
-        <div class="cta-bg-image position-absolute w-100 h-100 top-0 start-0 z-0" style="background: url('assets/images/about_cta_bg.png') center/cover no-repeat; filter: brightness(0.3);"></div>
+        <div class="cta-bg-image position-absolute w-100 h-100 top-0 start-0 z-0"
+            style="background: url('assets/images/about_cta_bg.png') center/cover no-repeat; filter: brightness(0.3);">
+        </div>
         <div class="container position-relative z-1 text-center reveal-up">
             <h2 class="display-3 fw-bold text-white mb-4">Join the AeroFly Family</h2>
-            <p class="lead text-light mb-5 max-w-2xl mx-auto">Experience the ultimate adrenaline rush in a completely safe, controlled environment.</p>
-            <a href="pricing.html" class="btn btn-primary btn-lg px-5 py-3 fs-5 shadow-glow fw-bold rounded-pill">See Packages & Pricing</a>
+            <p class="lead text-light mb-5 max-w-2xl mx-auto">Experience the ultimate adrenaline rush in a completely
+                safe, controlled environment.</p>
+            <a href="pricing.html" class="btn btn-primary btn-lg px-5 py-3 fs-5 shadow-glow fw-bold rounded-pill">See
+                Packages & Pricing</a>
         </div>
     </section>
 
@@ -314,7 +391,8 @@
         <div class="container">
             <div class="row g-5 mb-5 pb-5 border-bottom border-dark">
                 <div class="col-md-6 col-xl-4 pe-xl-5">
-                    <a class="navbar-brand d-inline-flex align-items-center text-decoration-none mb-4" href="index.html">
+                    <a class="navbar-brand d-inline-flex align-items-center text-decoration-none mb-4"
+                        href="index.html">
                         <i class="bi bi-wind me-2 fs-3 text-primary"></i>
                         <span class="fs-4 fw-bold text-gradient">AeroFly</span>
                     </a>
@@ -359,18 +437,22 @@
                     <h5 class="text-white fw-bold mb-4 fs-4">Contact Info</h5>
                     <ul class="list-unstyled text-light-muted">
                         <li class="mb-4 d-flex align-items-start"><i class="bi bi-geo-alt fs-5 text-primary me-3"></i>
-                            <span>123 Skydiving Lane,<br>Adventure City, AC 90210</span></li>
+                            <span>123 Skydiving Lane,<br>Adventure City, AC 90210</span>
+                        </li>
                         <li class="mb-4 d-flex align-items-center"><i
                                 class="bi bi-telephone fs-5 text-primary me-3"></i> <span>(555) 123-4567</span></li>
                         <li class="mb-4 d-flex align-items-center"><i class="bi bi-envelope fs-5 text-primary me-3"></i>
-                            <span>fly@aerofly.com</span></li>
+                            <span>fly@aerofly.com</span>
+                        </li>
                     </ul>
                 </div>
                 <div class="col-md-6 col-xl-3 mt-5">
                     <h5 class="fw-bold mb-4 fs-5" style="color: var(--text-main);">Newsletter</h5>
                     <p class="text-light-muted mb-4">Subscribe for exclusive offers and flight tips.</p>
                     <form class="d-flex flex-column gap-3" action="#" method="POST">
-                        <input type="email" class="bg-transparent border-0 border-bottom border-secondary py-2 px-1 text-main-theme" placeholder="Email address" style="outline: none; color: var(--text-main);" required>
+                        <input type="email"
+                            class="bg-transparent border-0 border-bottom border-secondary py-2 px-1 text-main-theme"
+                            placeholder="Email address" style="outline: none; color: var(--text-main);" required>
                         <button type="submit" class="btn btn-primary fw-bold py-2.5 w-100">Subscribe</button>
                     </form>
                 </div>
@@ -396,8 +478,9 @@
 
     <!-- Bootstrap Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
+
     <!-- Custom JS -->
     <script src="assets/js/main.js"></script>
 </body>
+
 </html>

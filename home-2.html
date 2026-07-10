@@ -37,6 +37,153 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
 
+    <style>
+        .hero-img-wrapper {
+            position: relative;
+            border-radius: 1rem;
+            overflow: visible;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Up and Down Float for Image Badge */
+        @keyframes float-up-down {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .ages-floating-badge {
+            animation: float-up-down 3.5s ease-in-out infinite;
+        }
+
+        .hero-img-wrapper:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            border-color: var(--primary);
+        }
+
+        /* Floating Trust Badge Cards */
+        @keyframes float-to-fro-1 {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(0);
+            }
+
+            50% {
+                transform: translateX(10px) translateY(-5px);
+            }
+        }
+
+        @keyframes float-to-fro-2 {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-5px) translateY(5px);
+            }
+        }
+
+        @keyframes float-to-fro-3 {
+
+            0%,
+            100% {
+                transform: translateX(0) translateY(0);
+            }
+
+            50% {
+                transform: translateX(5px) translateY(-5px);
+            }
+        }
+
+        .trust-badge-card {
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .trust-badge-card:hover {
+            border-color: var(--primary) !important;
+            background: rgba(var(--primary-rgb), 0.1) !important;
+            transform: scale(1.05) translateY(-2px) !important;
+            animation-play-state: paused !important;
+        }
+
+        .trust-badge-card:nth-child(1) {
+            animation: float-to-fro-1 4.5s ease-in-out infinite;
+        }
+
+        .trust-badge-card:nth-child(2) {
+            animation: float-to-fro-2 5.5s ease-in-out infinite;
+            animation-delay: 0.6s;
+        }
+
+        .trust-badge-card:nth-child(3) {
+            animation: float-to-fro-3 5s ease-in-out infinite;
+            animation-delay: 1.2s;
+        }
+
+        [data-theme="light"] .trust-badge-card {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        /* Training Roadmap Timeline Styles */
+        .timeline-roadmap {
+            position: relative;
+        }
+
+        .timeline-roadmap::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: var(--border-color);
+            transform: translateX(-50%);
+            z-index: 1;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-roadmap::before {
+                display: block;
+            }
+        }
+
+        .roadmap-step-circle {
+            width: 50px;
+            height: 50px;
+            background: rgba(var(--primary-rgb), 0.15);
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .roadmap-card {
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-card:hover {
+            border-color: var(--primary) !important;
+            box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.15) !important;
+        }
+    </style>
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 </head>
@@ -95,8 +242,8 @@
     </nav>
 
     <!-- 1. Split Hero Section (Home 2 Variation) -->
-    <section class="hero-section d-flex align-items-center bg-darker pt-10 pb-5 pb-lg-10" style="min-height: 100vh;">
-        <div class="container pt-5">
+    <section class="hero-section bg-darker pb-5 position-relative overflow-hidden" style="min-height: 85vh;">
+        <div class="container position-relative" style="z-index: 1; padding-top: 1.25rem;">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6 reveal-left">
                     <span
@@ -111,40 +258,41 @@
                         <a href="about.html" class="btn btn-outline-secondary btn-lg px-4 fw-bold">Learn More</a>
                     </div>
 
-                    <!-- <div class="d-flex align-items-center gap-4 mt-5 pt-3 border-top border-secondary">
-                        <div class="d-flex align-items-center">
-                            <i class="bi bi-star-fill text-accent me-2"></i>
+                    <div class="d-flex flex-wrap align-items-center gap-4 mt-5 pt-3 border-top border-secondary">
+                        <div class="trust-badge-card px-3 py-2 rounded-4 d-flex align-items-center gap-2">
+                            <i class="bi bi-star-fill text-warning fs-5"></i>
                             <span class="fw-bold">4.9/5</span>
-                            <span class="text-light-muted ms-2">(2k+ Reviews)</span>
                         </div>
-                        <div class="d-flex align-items-center">
-                            <i class="bi bi-shield-check text-primary me-2"></i>
+                        <div class="trust-badge-card px-3 py-2 rounded-4 d-flex align-items-center gap-2">
+                            <i class="bi bi-shield-check text-primary fs-4"></i>
                             <span class="fw-bold">100% Safe</span>
                         </div>
-                    </div> -->
+                        <div class="trust-badge-card px-3 py-2 rounded-4 d-flex align-items-center gap-2">
+                            <i class="bi bi-person-check text-success fs-4"></i>
+                            <span class="fw-bold">2K+ Reviews</span>
+                        </div>
+                    </div>
                 </div>
                 <div class="col-lg-6 reveal-right">
-                    <div class="position-relative">
+                    <div class="hero-img-wrapper">
                         <img src="assets/images/hero_wind_tunnel.png" alt="Indoor Skydiving Experience"
-                            class="img-fluid rounded-4 shadow-xl border border-secondary"
-                            style="height: 600px; object-fit: cover;">
+                            class="img-fluid w-100 rounded-4" style="height: 450px; object-fit: cover;">
+
                         <!-- Floating Badge -->
-                        <div
-                            class="position-absolute top-auto bottom-0 top-lg-0 bottom-lg-auto mt-0 mt-lg-4 mb-4 mb-lg-0 me-4 end-0 bg-dark border border-secondary rounded-4 p-3 shadow-lg d-flex align-items-center gap-3">
+                        <div class="position-absolute bottom-0 end-0 mb-4 me-4 glass-card border border-secondary rounded-4 p-3 shadow-lg d-flex align-items-center gap-3 ages-floating-badge"
+                            style="z-index: 2;">
                             <div class="bg-primary-alpha text-primary rounded-circle d-flex align-items-center justify-content-center"
-                                style="width: 40px; height: 40px;">
+                                style="width: 40px; height: 40px; flex-shrink: 0;">
                                 <i class="bi bi-person-arms-up"></i>
                             </div>
                             <div>
-                                <h6 class="mb-0 fw-bold">Ages 10 to 80</h6>
+                                <h6 class="mb-0 fw-bold text-white">Ages 10 to 80</h6>
                                 <small class="text-light-muted">No experience needed</small>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="glow-orb position-absolute top-50 start-0 translate-middle-y" style="background: var(--primary);">
         </div>
     </section>
 
@@ -193,132 +341,19 @@
         </div>
     </section>
 
-    <!-- Interactive Wind Tunnel Simulator -->
-    <section id="wind-simulator" class="py-10 position-relative border-top border-secondary">
+    <!-- AeroFly Academy Roadmap -->
+    <section id="progression-roadmap" class="py-10 bg-darker border-top border-secondary">
         <div class="container">
             <div class="text-center mb-5 pb-3 reveal-up">
-                <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">Simulator Control</h6>
-                <h2 class="display-4 fw-bold">Wind Tunnel Speed Visualizer</h2>
-                <p class="text-light-muted max-w-800 mx-auto mt-2">Adjust the wind tunnel airspeed slider below to see
-                    how turbine RPM, aerodynamic G-force, and flight techniques scale in real time.</p>
-            </div>
-
-            <div class="row g-4 align-items-stretch">
-                <!-- Interactive Controls -->
-                <div class="col-lg-6">
-                    <div class="p-5 rounded-4 simulator-panel glass-card border border-secondary shadow-lg h-100">
-                        <h4 class="fw-bold mb-4 text-white"><i class="bi bi-sliders me-2 text-primary"></i>Speed Control
-                            Panel</h4>
-
-                        <div class="mb-5">
-                            <label for="windSpeedSlider"
-                                class="form-label d-flex justify-content-between text-light-muted mb-3 fs-5">
-                                <span>Target Speed:</span>
-                                <span class="fw-bold text-primary" id="windSpeedVal">120 MPH</span>
-                            </label>
-                            <input type="range" class="range-slider-custom" id="windSpeedSlider" min="80" max="180"
-                                value="120" oninput="updateWindTunnelSpeed(this.value)">
-                            <div class="d-flex justify-content-between text-muted mt-2 small">
-                                <span>80 MPH (Belly)</span>
-                                <span>130 MPH (Back)</span>
-                                <span>180 MPH (Head-Down)</span>
-                            </div>
-                        </div>
-
-                        <div class="mb-4">
-                            <label class="form-label text-light-muted mb-2">Tunnel Air Velocity Intensity</label>
-                            <div class="wind-bar-wrapper">
-                                <div class="wind-bar-fill" id="windSpeedBarFill" style="width: 40%;"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Output Telemetry & Flight Style -->
-                <div class="col-lg-6">
-                    <div class="p-5 rounded-4 telemetry-panel bg-dark border border-secondary h-100">
-                        <h4 class="fw-bold mb-4 text-white"><i class="bi bi-cpu me-2 text-primary"></i>Live Telemetry
-                            Feedback</h4>
-
-                        <div class="row g-4 mb-4">
-                            <div class="col-12 col-sm-6">
-                                <div class="p-4 rounded-4 bg-secondary-alpha border border-secondary text-center h-100">
-                                    <h6 class="text-light-muted mb-2 uppercase tracking-wide">Turbine Speed</h6>
-                                    <h3 class="fw-bold text-white mb-0" id="turbineRPM">1,780 RPM</h3>
-                                </div>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <div class="p-4 rounded-4 bg-secondary-alpha border border-secondary text-center h-100">
-                                    <h6 class="text-light-muted mb-2 uppercase tracking-wide">Aerodynamic Lift</h6>
-                                    <h3 class="fw-bold text-white mb-0" id="estimatedGForce">1.14 G</h3>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="p-4 rounded-4 bg-primary-alpha border border-primary-alpha mb-4">
-                            <span class="badge bg-primary mb-2 text-dark font-heading fw-bold" id="flyStyleBadge">Back
-                                Flying (Intermediate)</span>
-                            <h5 class="fw-bold text-white mb-2">Expected Flying Style</h5>
-                            <p class="text-light-muted mb-0" id="flyStyleDesc">Increased velocity enables transition to
-                                flying on your back and control turns.</p>
-                        </div>
-
-                        <div class="text-end">
-                            <a href="pricing.html" class="btn btn-primary px-4 fw-bold">Test Your Style</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <script>
-            function updateWindTunnelSpeed(val) {
-                document.getElementById('windSpeedVal').innerText = val + ' MPH';
-                const fill = document.getElementById('windSpeedBarFill');
-                const pct = ((val - 80) / (180 - 80)) * 100;
-                fill.style.width = pct + '%';
-
-                // Telemetry calculations
-                const rpm = Math.round(val * 11.5 + 400);
-                document.getElementById('turbineRPM').innerText = rpm.toLocaleString() + ' RPM';
-                const gForce = (val / 100 * 0.95).toFixed(2);
-                document.getElementById('estimatedGForce').innerText = gForce + ' G';
-
-                // Content update
-                let styleText = "";
-                let desc = "";
-                if (val < 110) {
-                    styleText = "Belly Fly (Beginner)";
-                    desc = "Perfect for first-timers. Stable airflow lets you float comfortably face-down.";
-                } else if (val < 140) {
-                    styleText = "Back Flying (Intermediate)";
-                    desc = "Increased velocity enables transition to flying on your back and control turns.";
-                } else if (val < 165) {
-                    styleText = "Vertical / Freefly (Advanced)";
-                    desc = "High-speed flow allows flying feet-first and head-up in a stable position.";
-                } else {
-                    styleText = "Head Down Carving (Pro)";
-                    desc = "Maximum airspeed. Designed for expert flyers performing high-speed loops and tricks.";
-                }
-                document.getElementById('flyStyleBadge').innerText = styleText;
-                document.getElementById('flyStyleBadge').className = val >= 140 ? 'badge bg-accent text-white mb-2 font-heading fw-bold' : 'badge bg-primary text-dark mb-2 font-heading fw-bold';
-                document.getElementById('flyStyleDesc').innerText = desc;
-            }
-        </script>
-    </section>
-
-    <!-- AeroFly Academy Roadmap -->
-    <!-- <section id="progression-roadmap" class="py-10 bg-darker border-top border-secondary"> -->
-    <!--<div class="container">
-            <!-- <div class="text-center mb-5 pb-3 reveal-up">
                 <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">Academy progression</h6>
                 <h2 class="display-4 fw-bold">Training roadmap & levels</h2>
                 <p class="text-light-muted max-w-800 mx-auto mt-2">Discover how AeroFly Academy takes you from zero
                     experience to a professional freefly master.</p>
-            </div> -->
+            </div>
 
-    <!-- <div class="timeline-roadmap mt-5">-->
-    <!-- Level 1 -->
-    <!-- <div class="row g-4 align-items-center position-relative mb-5">
+            <div class="timeline-roadmap mt-5">
+                <!-- Level 1 -->
+                <div class="row g-4 align-items-center position-relative mb-5">
                     <div class="col-md-5 order-md-1 text-md-end pe-md-5">
                         <div
                             class="p-4 rounded-4 glass-card roadmap-card border border-secondary text-start text-md-end">
@@ -345,10 +380,10 @@
                             </ul>
                         </div>
                     </div>
-                </div> -->
+                </div>
 
-    <!-- Level 2 -->
-    <!-- <div class="row g-4 align-items-center position-relative mb-5">
+                <!-- Level 2 -->
+                <div class="row g-4 align-items-center position-relative mb-5">
                     <div class="col-md-5 order-md-3 ps-md-5">
                         <div class="p-4 rounded-4 glass-card roadmap-card border border-secondary">
                             <span class="badge badge-accent mb-2">Level 2</span>
@@ -376,10 +411,10 @@
                             </ul>
                         </div>
                     </div>
-                </div> -->
+                </div>
 
-    <!-- Level 3 -->
-    <!-- <div class="row g-4 align-items-center position-relative mb-5">
+                <!-- Level 3 -->
+                <div class="row g-4 align-items-center position-relative mb-5">
                     <div class="col-md-5 order-md-1 text-md-end pe-md-5">
                         <div
                             class="p-4 rounded-4 glass-card roadmap-card border border-secondary text-start text-md-end">
@@ -407,10 +442,10 @@
                             </ul>
                         </div>
                     </div>
-                </div> -->
+                </div>
 
-    <!-- Level 4 -->
-    <!-- <div class="row g-4 align-items-center position-relative">
+                <!-- Level 4 -->
+                <div class="row g-4 align-items-center position-relative">
                     <div class="col-md-5 order-md-3 ps-md-5">
                         <div class="p-4 rounded-4 glass-card roadmap-card border border-secondary">
                             <span class="badge badge-accent mb-2">Level 4</span>
@@ -438,10 +473,10 @@
                             </ul>
                         </div>
                     </div>
-                </div> -->
-    <!--</div> -->
-    <!--</div>-->
-    <!-- </section> -->
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Flight Gear Customizer -->
     <section id="gear-customizer" class="py-10 bg-dark border-top border-secondary">
@@ -462,31 +497,31 @@
                         <div class="fs-1 text-primary"><i class="bi bi-person-badge"></i></div>
                         <div>
                             <h5 class="fw-bold text-white mb-1">Flight Suit</h5>
-                            <p class="text-light-muted mb-0 small">Low-drag tailored airflow suit</p>
+                            <p class="text-light-muted mb-0 small">Custom-fit suit for lift control</p>
                         </div>
                     </div>
                     <div class="p-4 rounded-4 gear-item-card d-flex align-items-center gap-4 hover-lift"
                         onclick="selectGear('helmet', this)">
                         <div class="fs-1 text-primary"><i class="bi bi-headset"></i></div>
                         <div>
-                            <h5 class="fw-bold text-white mb-1">Aero Helmet</h5>
-                            <p class="text-light-muted mb-0 small">Carbon shell full-face protection</p>
+                            <h5 class="fw-bold text-white mb-1">Safety Helmet</h5>
+                            <p class="text-light-muted mb-0 small">Full-face impact & noise protection</p>
                         </div>
                     </div>
                     <div class="p-4 rounded-4 gear-item-card d-flex align-items-center gap-4 hover-lift"
                         onclick="selectGear('goggles', this)">
                         <div class="fs-1 text-primary"><i class="bi bi-eye"></i></div>
                         <div>
-                            <h5 class="fw-bold text-white mb-1">High-Vis Goggles</h5>
-                            <p class="text-light-muted mb-0 small">Anti-fog peripheral visibility</p>
+                            <h5 class="fw-bold text-white mb-1">Wind Goggles</h5>
+                            <p class="text-light-muted mb-0 small">Distortion-free eye protection</p>
                         </div>
                     </div>
                     <div class="p-4 rounded-4 gear-item-card d-flex align-items-center gap-4 hover-lift"
-                        onclick="selectGear('gloves', this)">
-                        <div class="fs-1 text-primary"><i class="bi bi-hand-index-thumb"></i></div>
+                        onclick="selectGear('earplugs', this)">
+                        <div class="fs-1 text-primary"><i class="bi bi-earbuds"></i></div>
                         <div>
-                            <h5 class="fw-bold text-white mb-1">Flight Gloves</h5>
-                            <p class="text-light-muted mb-0 small">High-grip abrasion protection</p>
+                            <h5 class="fw-bold text-white mb-1">Sound Earplugs</h5>
+                            <p class="text-light-muted mb-0 small">Mandatory hearing protection</p>
                         </div>
                     </div>
                 </div>
@@ -497,7 +532,7 @@
                         class="p-5 rounded-4 glass-card border border-secondary h-100 d-flex flex-column justify-content-between">
                         <div>
                             <div class="d-flex align-items-center justify-content-between mb-4">
-                                <h4 class="fw-bold text-white mb-0" id="gearDetailTitle">Professional Flight Suit</h4>
+                                <h4 class="fw-bold text-white mb-0" id="gearDetailTitle">Wind Tunnel Flight Suit</h4>
                                 <span class="badge badge-accent">Included</span>
                             </div>
                             <div class="text-center py-3">
@@ -505,28 +540,28 @@
                                     style="font-size: 4rem;"></i>
                             </div>
                             <p class="text-light-muted fs-5 mb-5" id="gearDetailDesc">
-                                Tailored from low-drag high-durability fabrics with heavy-duty handles on shoulders and
-                                hips to allow instructors to assist stable positioning easily.
+                                Designed to optimize surface area for maximum lift, featuring reinforced grab handles on
+                                the shoulders and hips so instructors can safely guide and stabilize your flight.
                             </p>
                         </div>
 
                         <div class="border-top border-secondary pt-4 mt-auto">
                             <div class="row g-3">
                                 <div class="col-6 col-sm-3">
-                                    <div class="small text-muted mb-1">Drag Coeff.</div>
-                                    <div class="fw-bold text-white" id="gearStatDrag">0.22 Cd</div>
+                                    <div class="small text-muted mb-1" id="gearLabel1">Fit Type</div>
+                                    <div class="fw-bold text-white" id="gearStatDrag">Adjustable (Baggy/Sleek)</div>
                                 </div>
                                 <div class="col-6 col-sm-3">
-                                    <div class="small text-muted mb-1">Weight</div>
-                                    <div class="fw-bold text-white" id="gearStatWeight">1.2 kg</div>
+                                    <div class="small text-muted mb-1" id="gearLabel2">Lift Control</div>
+                                    <div class="fw-bold text-white" id="gearStatWeight">High-Lift Area</div>
                                 </div>
                                 <div class="col-6 col-sm-3">
-                                    <div class="small text-muted mb-1">Special Feature</div>
-                                    <div class="fw-bold text-white" id="gearStatFeature">Grab Handles</div>
+                                    <div class="small text-muted mb-1" id="gearLabel3">Safety Feature</div>
+                                    <div class="fw-bold text-white" id="gearStatFeature">Shoulder & Hip Handles</div>
                                 </div>
                                 <div class="col-6 col-sm-3">
-                                    <div class="small text-muted mb-1">Material</div>
-                                    <div class="fw-bold text-white" id="gearStatMaterial">Cordura / Spandex</div>
+                                    <div class="small text-muted mb-1" id="gearLabel4">Material</div>
+                                    <div class="fw-bold text-white" id="gearStatMaterial">Cordura / Poly-Spandex</div>
                                 </div>
                             </div>
                         </div>
@@ -539,32 +574,33 @@
                 <!-- 1. Flight Suit -->
                 <div class="p-4 p-md-5 rounded-4 glass-card border border-secondary mb-4 hover-lift">
                     <div class="d-flex flex-column align-items-start gap-2 mb-4">
-                        <h4 class="fw-bold text-white mb-0">Professional Flight Suit</h4>
+                        <h4 class="fw-bold text-white mb-0">Wind Tunnel Flight Suit</h4>
                         <span class="badge badge-accent align-self-start">Included</span>
                     </div>
                     <div class="text-center py-3">
                         <i class="bi bi-person-badge text-primary mb-3 d-block" style="font-size: 4rem;"></i>
                     </div>
                     <p class="text-light-muted fs-5 mb-4">
-                        Tailored from low-drag high-durability fabrics with heavy-duty handles on shoulders and hips to allow instructors to assist stable positioning easily.
+                        Designed to optimize surface area for maximum lift, featuring reinforced grab handles on the
+                        shoulders and hips so instructors can safely guide and stabilize your flight.
                     </p>
                     <div class="border-top border-secondary pt-4">
                         <div class="row g-3">
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Drag Coeff.</div>
-                                <div class="fw-bold text-white">0.22 Cd</div>
+                                <div class="small text-muted mb-1">Fit Type</div>
+                                <div class="fw-bold text-white">Adjustable (Baggy/Sleek)</div>
                             </div>
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Weight</div>
-                                <div class="fw-bold text-white">1.2 kg</div>
+                                <div class="small text-muted mb-1">Lift Control</div>
+                                <div class="fw-bold text-white">High-Lift Area</div>
                             </div>
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Special Feature</div>
-                                <div class="fw-bold text-white">Grab Handles</div>
+                                <div class="small text-muted mb-1">Safety Feature</div>
+                                <div class="fw-bold text-white">Shoulder & Hip Handles</div>
                             </div>
                             <div class="col-12">
                                 <div class="small text-muted mb-1">Material</div>
-                                <div class="fw-bold text-white">Cordura / Spandex</div>
+                                <div class="fw-bold text-white">Cordura / Poly-Spandex</div>
                             </div>
                         </div>
                     </div>
@@ -573,32 +609,33 @@
                 <!-- 2. Aero Helmet -->
                 <div class="p-4 p-md-5 rounded-4 glass-card border border-secondary mb-4 hover-lift">
                     <div class="d-flex flex-column align-items-start gap-2 mb-4">
-                        <h4 class="fw-bold text-white mb-0">Advanced Aero Helmet</h4>
+                        <h4 class="fw-bold text-white mb-0">Specialized Flight Helmet</h4>
                         <span class="badge badge-accent align-self-start">Included</span>
                     </div>
                     <div class="text-center py-3">
                         <i class="bi bi-headset text-primary mb-3 d-block" style="font-size: 4rem;"></i>
                     </div>
                     <p class="text-light-muted fs-5 mb-4">
-                        Impact-resistant full-face helmet with a wide-angle clear visor. Engineered with noise dampening and integrated communication systems for instructions.
+                        Engineered with a high-impact polycarbonate shell and integrated acoustic lining to damp the
+                        loud tunnel airflow, ensuring a quiet, safe, and focused flight.
                     </p>
                     <div class="border-top border-secondary pt-4">
                         <div class="row g-3">
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Drag Coeff.</div>
-                                <div class="fw-bold text-white">0.08 Cd</div>
+                                <div class="small text-muted mb-1">Helmet Type</div>
+                                <div class="fw-bold text-white">Full-Face / Open-Face</div>
                             </div>
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Weight</div>
-                                <div class="fw-bold text-white">0.8 kg</div>
+                                <div class="small text-muted mb-1">Noise Dampening</div>
+                                <div class="fw-bold text-white">Integrated Acoustic Lining</div>
                             </div>
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Special Feature</div>
-                                <div class="fw-bold text-white">Bluetooth Audio</div>
+                                <div class="small text-muted mb-1">Safety Lock</div>
+                                <div class="fw-bold text-white">Double-Action Chin Strap</div>
                             </div>
                             <div class="col-12">
                                 <div class="small text-muted mb-1">Material</div>
-                                <div class="fw-bold text-white">Carbon Fiber</div>
+                                <div class="fw-bold text-white">Carbon Fiber Composite</div>
                             </div>
                         </div>
                     </div>
@@ -607,66 +644,68 @@
                 <!-- 3. High-Vis Goggles -->
                 <div class="p-4 p-md-5 rounded-4 glass-card border border-secondary mb-4 hover-lift">
                     <div class="d-flex flex-column align-items-start gap-2 mb-4">
-                        <h4 class="fw-bold text-white mb-0">High-Visibility Goggles</h4>
+                        <h4 class="fw-bold text-white mb-0">Wind-Tunnel Goggles</h4>
                         <span class="badge badge-accent align-self-start">Included</span>
                     </div>
                     <div class="text-center py-3">
                         <i class="bi bi-eye text-primary mb-3 d-block" style="font-size: 4rem;"></i>
                     </div>
                     <p class="text-light-muted fs-5 mb-4">
-                        Premium anti-fog, scratch-resistant impact goggles that offer 180-degree peripheral vision. Features soft silicone seal to prevent drafts.
+                        Form-fitting, anti-fog goggles with a dual-elastomer seal that prevents high-velocity wind
+                        drafts from entering, providing clear 180-degree visibility.
                     </p>
                     <div class="border-top border-secondary pt-4">
                         <div class="row g-3">
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Drag Coeff.</div>
-                                <div class="fw-bold text-white">0.03 Cd</div>
+                                <div class="small text-muted mb-1">Wind Resistance</div>
+                                <div class="fw-bold text-white">Up to 180 mph</div>
                             </div>
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Weight</div>
-                                <div class="fw-bold text-white">0.15 kg</div>
+                                <div class="small text-muted mb-1">Vision Angle</div>
+                                <div class="fw-bold text-white">180° Panoramic View</div>
                             </div>
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Special Feature</div>
-                                <div class="fw-bold text-white">Anti-Fog Coating</div>
+                                <div class="small text-muted mb-1">Seal Type</div>
+                                <div class="fw-bold text-white">Dual-Density Foam</div>
                             </div>
                             <div class="col-12">
                                 <div class="small text-muted mb-1">Material</div>
-                                <div class="fw-bold text-white">Polycarbonate</div>
+                                <div class="fw-bold text-white">Shatterproof Polycarbonate</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4. Flight Gloves -->
+                <!-- 4. Earplugs -->
                 <div class="p-4 p-md-5 rounded-4 glass-card border border-secondary mb-4 hover-lift">
                     <div class="d-flex flex-column align-items-start gap-2 mb-4">
-                        <h4 class="fw-bold text-white mb-0">High-Grip Flight Gloves</h4>
+                        <h4 class="fw-bold text-white mb-0">Noise-Reducing Earplugs</h4>
                         <span class="badge badge-accent align-self-start">Included</span>
                     </div>
                     <div class="text-center py-3">
-                        <i class="bi bi-hand-index-thumb text-primary mb-3 d-block" style="font-size: 4rem;"></i>
+                        <i class="bi bi-earbuds text-primary mb-3 d-block" style="font-size: 4rem;"></i>
                     </div>
                     <p class="text-light-muted fs-5 mb-4">
-                        Form-fitting gloves with textured palms for optimal grip and hand protection, designed to shield your hands from high-speed airflow.
+                        Medical-grade hypoallergenic earplugs designed to block the intense rush of the vertical wind
+                        tunnel while still allowing you to hear instructor cues.
                     </p>
                     <div class="border-top border-secondary pt-4">
                         <div class="row g-3">
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Drag Coeff.</div>
-                                <div class="fw-bold text-white">0.02 Cd</div>
+                                <div class="small text-muted mb-1">Noise Reduction</div>
+                                <div class="fw-bold text-white">32 dB NRR</div>
                             </div>
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Weight</div>
-                                <div class="fw-bold text-white">0.1 kg</div>
+                                <div class="small text-muted mb-1">Fit Type</div>
+                                <div class="fw-bold text-white">Contoured Comfort</div>
                             </div>
                             <div class="col-12">
-                                <div class="small text-muted mb-1">Special Feature</div>
-                                <div class="fw-bold text-white">Touchscreen Tips</div>
+                                <div class="small text-muted mb-1">Safety Standard</div>
+                                <div class="fw-bold text-white">CE & ANSI Certified</div>
                             </div>
                             <div class="col-12">
                                 <div class="small text-muted mb-1">Material</div>
-                                <div class="fw-bold text-white">Synthetic Leather</div>
+                                <div class="fw-bold text-white">Soft Memory Foam</div>
                             </div>
                         </div>
                     </div>
@@ -676,36 +715,52 @@
         <script>
             const gearData = {
                 suit: {
-                    title: "Professional Flight Suit",
-                    desc: "Tailored from low-drag high-durability fabrics with heavy-duty handles on shoulders and hips to allow instructors to assist stable positioning easily.",
-                    drag: "0.22 Cd",
-                    weight: "1.2 kg",
-                    feature: "Grab Handles",
-                    material: "Cordura / Spandex"
+                    title: "Wind Tunnel Flight Suit",
+                    desc: "Designed to optimize surface area for maximum lift, featuring reinforced grab handles on the shoulders and hips so instructors can safely guide and stabilize your flight.",
+                    label1: "Fit Type",
+                    stat1: "Adjustable (Baggy/Sleek)",
+                    label2: "Lift Control",
+                    stat2: "High-Lift Area",
+                    label3: "Safety Feature",
+                    stat3: "Shoulder & Hip Handles",
+                    label4: "Material",
+                    stat4: "Cordura / Poly-Spandex"
                 },
                 helmet: {
-                    title: "Advanced Aero Helmet",
-                    desc: "Impact-resistant full-face helmet with a wide-angle clear visor. Engineered with noise dampening and integrated communication systems for instructions.",
-                    drag: "0.08 Cd",
-                    weight: "0.8 kg",
-                    feature: "Bluetooth Audio",
-                    material: "Carbon Fiber"
+                    title: "Specialized Flight Helmet",
+                    desc: "Engineered with a high-impact polycarbonate shell and integrated acoustic lining to damp the loud tunnel airflow, ensuring a quiet, safe, and focused flight.",
+                    label1: "Helmet Type",
+                    stat1: "Full-Face / Open-Face",
+                    label2: "Noise Dampening",
+                    stat2: "Integrated Acoustic Lining",
+                    label3: "Safety Lock",
+                    stat3: "Double-Action Chin Strap",
+                    label4: "Material",
+                    stat4: "Carbon Fiber Composite"
                 },
                 goggles: {
-                    title: "High-Visibility Goggles",
-                    desc: "Premium anti-fog, scratch-resistant impact goggles that offer 180-degree peripheral vision. Features soft silicone seal to prevent drafts.",
-                    drag: "0.03 Cd",
-                    weight: "0.15 kg",
-                    feature: "Anti-Fog Coating",
-                    material: "Polycarbonate"
+                    title: "Wind-Tunnel Goggles",
+                    desc: "Form-fitting, anti-fog goggles with a dual-elastomer seal that prevents high-velocity wind drafts from entering, providing clear 180-degree visibility.",
+                    label1: "Wind Resistance",
+                    stat1: "Up to 180 mph",
+                    label2: "Vision Angle",
+                    stat2: "180° Panoramic View",
+                    label3: "Seal Type",
+                    stat3: "Dual-Density Foam",
+                    label4: "Material",
+                    stat4: "Shatterproof Polycarbonate"
                 },
-                gloves: {
-                    title: "High-Grip Flight Gloves",
-                    desc: "Form-fitting gloves with textured palms for optimal grip and hand protection, designed to shield your hands from high-speed airflow.",
-                    drag: "0.02 Cd",
-                    weight: "0.1 kg",
-                    feature: "Touchscreen Tips",
-                    material: "Synthetic Leather"
+                earplugs: {
+                    title: "Noise-Reducing Earplugs",
+                    desc: "Medical-grade hypoallergenic earplugs designed to block the intense rush of the vertical wind tunnel while still allowing you to hear instructor cues.",
+                    label1: "Noise Reduction",
+                    stat1: "32 dB NRR",
+                    label2: "Fit Type",
+                    stat2: "Contoured Comfort",
+                    label3: "Safety Standard",
+                    stat3: "CE & ANSI Certified",
+                    label4: "Material",
+                    stat4: "Soft Memory Foam"
                 }
             };
 
@@ -716,183 +771,364 @@
                 const info = gearData[type];
                 document.getElementById('gearDetailTitle').innerText = info.title;
                 document.getElementById('gearDetailDesc').innerText = info.desc;
-                document.getElementById('gearStatDrag').innerText = info.drag;
-                document.getElementById('gearStatWeight').innerText = info.weight;
-                document.getElementById('gearStatFeature').innerText = info.feature;
-                document.getElementById('gearStatMaterial').innerText = info.material;
+                document.getElementById('gearLabel1').innerText = info.label1;
+                document.getElementById('gearLabel2').innerText = info.label2;
+                document.getElementById('gearLabel3').innerText = info.label3;
+                document.getElementById('gearLabel4').innerText = info.label4;
+                document.getElementById('gearStatDrag').innerText = info.stat1;
+                document.getElementById('gearStatWeight').innerText = info.stat2;
+                document.getElementById('gearStatFeature').innerText = info.stat3;
+                document.getElementById('gearStatMaterial').innerText = info.stat4;
 
                 const icons = {
                     suit: 'bi-person-badge',
                     helmet: 'bi-headset',
                     goggles: 'bi-eye',
-                    gloves: 'bi-hand-index-thumb'
+                    earplugs: 'bi-earbuds'
                 };
                 document.getElementById('gearDetailIcon').className = 'bi ' + icons[type] + ' gear-detail-icon mb-3';
             }
         </script>
-    </section>
 
-    <!-- 3. Video Testimonials (Reused) -->
-    <section class="py-10 bg-darker">
-        <div class="container">
-            <div class="row align-items-center mb-5 pb-3 reveal-up">
-                <div class="col-md-8">
-                    <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">Flyer Stories</h6>
-                    <h2 class="display-4 fw-bold">Watch The Action</h2>
+        <!-- Section 1: How to Book & Session Duration -->
+        <section id="how-to-book-section" class="py-10 bg-darker border-top border-secondary">
+            <div class="container">
+                <div class="text-center mb-5 pb-3 reveal-up">
+                    <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">Plan Your Visit</h6>
+                    <h2 class="display-4 fw-bold">How to Book & What to Expect</h2>
+                    <p class="text-light-muted max-w-800 mx-auto mt-2">Follow our simple booking steps and prepare for a seamless flight experience.</p>
                 </div>
-                <div class="col-md-4 text-md-end mt-4 mt-md-0">
-                    <a href="gallery.html" class="btn btn-outline-primary fw-bold">View Full Gallery</a>
-                </div>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-6 reveal-up" style="transition-delay: 100ms;">
-                    <div
-                        class="video-card rounded-4 overflow-hidden position-relative hover-lift cursor-pointer shadow-lg border border-secondary">
-                        <img src="assets/images/pro_flyer.png" alt="Pro Flyer Video"
-                            class="img-fluid w-100 object-fit-cover" style="height: 400px; filter: brightness(0.6);">
-                        <div class="video-overlay position-absolute top-50 start-50 translate-middle">
-                            <div class="play-btn bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-glow"
-                                style="width: 80px; height: 80px; transition: all 0.3s ease;">
-                                <i class="bi bi-play-fill fs-1 ms-1"></i>
+                
+                <div class="row g-5 align-items-stretch">
+                    <!-- Left: Booking Steps -->
+                    <div class="col-lg-6 reveal-left">
+                        <div class="d-flex flex-column gap-4 h-100 justify-content-between">
+                            <div class="p-4 rounded-4 glass-card border border-secondary hover-lift">
+                                <div class="d-flex gap-3 align-items-center mb-2">
+                                    <div class="bg-primary-alpha text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold fs-5"
+                                        style="width: 40px; height: 40px; flex-shrink: 0;">1</div>
+                                    <h5 class="fw-bold text-white mb-0">Choose Your Flight Package</h5>
+                                </div>
+                                <p class="text-light-muted mb-0 ms-5">Select from our Beginner, Adventure, or Pro Coaching options tailored to your experience level.</p>
+                            </div>
+                            <div class="p-4 rounded-4 glass-card border border-secondary hover-lift">
+                                <div class="d-flex gap-3 align-items-center mb-2">
+                                    <div class="bg-primary-alpha text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold fs-5"
+                                        style="width: 40px; height: 40px; flex-shrink: 0;">2</div>
+                                    <h5 class="fw-bold text-white mb-0">Reserve Your Slot Online</h5>
+                                </div>
+                                <p class="text-light-muted mb-0 ms-5">Pick a convenient date and time. Pre-booking is highly recommended to secure your flight chamber session.</p>
+                            </div>
+                            <div class="p-4 rounded-4 glass-card border border-secondary hover-lift">
+                                <div class="d-flex gap-3 align-items-center mb-2">
+                                    <div class="bg-primary-alpha text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold fs-5"
+                                        style="width: 40px; height: 40px; flex-shrink: 0;">3</div>
+                                    <h5 class="fw-bold text-white mb-0">Complete Waiver & Check In</h5>
+                                </div>
+                                <p class="text-light-muted mb-0 ms-5">Fill out your safety waiver online in advance and arrive 45 minutes early for check-in and briefing.</p>
                             </div>
                         </div>
-                        <div class="video-info position-absolute bottom-0 start-0 w-100 p-4"
-                            style="background: linear-gradient(to top, rgba(2,6,23,0.9) 0%, rgba(2,6,23,0) 100%);">
-                            <h4 class="text-white fw-bold mb-1">Advanced Dynamic Flying</h4>
-                            <p class="text-accent mb-0 fw-medium">Pro Session</p>
-                        </div>
                     </div>
-                </div>
-                <div class="col-md-6 reveal-up" style="transition-delay: 200ms;">
-                    <div
-                        class="video-card rounded-4 overflow-hidden position-relative hover-lift cursor-pointer shadow-lg border border-secondary">
-                        <img src="assets/images/first_timer_flyer.png" alt="First Timer Video"
-                            class="img-fluid w-100 object-fit-cover" style="height: 400px; filter: brightness(0.6);">
-                        <div class="video-overlay position-absolute top-50 start-50 translate-middle">
-                            <div class="play-btn bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-glow"
-                                style="width: 80px; height: 80px; transition: all 0.3s ease;">
-                                <i class="bi bi-play-fill fs-1 ms-1"></i>
+
+                    <!-- Right: Session Duration -->
+                    <div class="col-lg-6 reveal-right">
+                        <div class="p-5 rounded-4 glass-card border border-secondary h-100 d-flex flex-column justify-content-center">
+                            <h3 class="fw-bold text-white mb-4 d-flex align-items-center"><i class="bi bi-clock text-primary me-2"></i> Session Duration</h3>
+                            <p class="text-light-muted mb-5 fs-5">Your wind tunnel experience is a comprehensive training and flying session. Expect to spend approximately <strong>75 minutes</strong> at our facility:</p>
+                            
+                            <!-- Timeline Process -->
+                            <div class="position-relative ps-4 border-start border-secondary d-flex flex-column gap-4">
+                                <div class="position-relative">
+                                    <div class="position-absolute bg-primary rounded-circle" style="width: 12px; height: 12px; left: -30px; top: 6px;"></div>
+                                    <h5 class="fw-bold text-white mb-1">Pre-Flight Training (45 mins)</h5>
+                                    <p class="text-light-muted small mb-0">Arrive 45 mins prior to training for check-in, classroom briefing, and safety hand-signal class.</p>
+                                </div>
+                                <div class="position-relative">
+                                    <div class="position-absolute bg-primary rounded-circle" style="width: 12px; height: 12px; left: -30px; top: 6px;"></div>
+                                    <h5 class="fw-bold text-white mb-1">Gear Up & Prepare (15 mins)</h5>
+                                    <p class="text-light-muted small mb-0">Fit your professional suit, helmet, goggles, and sound-dampening earplugs.</p>
+                                </div>
+                                <div class="position-relative">
+                                    <div class="position-absolute bg-primary rounded-circle" style="width: 12px; height: 12px; left: -30px; top: 6px;"></div>
+                                    <h5 class="fw-bold text-white mb-1">Flight Time & Debrief (15 mins)</h5>
+                                    <p class="text-light-muted small mb-0">Enter the flight chamber for your sessions with the instructor, followed by video reviews.</p>
+                                </div>
                             </div>
                         </div>
-                        <div class="video-info position-absolute bottom-0 start-0 w-100 p-4"
-                            style="background: linear-gradient(to top, rgba(2,6,23,0.9) 0%, rgba(2,6,23,0) 100%);">
-                            <h4 class="text-white fw-bold mb-1">My First Flight!</h4>
-                            <p class="text-accent mb-0 fw-medium">First Time Flyer</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: What's Included -->
+        <section id="whats-included-section" class="py-10 bg-dark border-top border-secondary">
+            <div class="container">
+                <div class="text-center mb-5 pb-3 reveal-up">
+                    <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">All-Inclusive</h6>
+                    <h2 class="display-4 fw-bold">What's Included</h2>
+                    <p class="text-light-muted max-w-800 mx-auto mt-2">Every flight package includes everything you need for a safe and unforgettable flight experience.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 100ms;">
+                        <div class="p-5 glass-card rounded-4 border-0 h-100 hover-lift text-center">
+                            <div class="icon-circle bg-primary-alpha text-primary mb-4 rounded-circle d-inline-flex align-items-center justify-content-center fs-1 shadow-glow"
+                                style="width: 80px; height: 80px;">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h4 class="fw-bold text-white mb-3 fs-5">1-on-1 Instructor</h4>
+                            <p class="text-light-muted mb-0 small">Personalized guidance inside the wind tunnel from a certified flight coach.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 200ms;">
+                        <div class="p-5 glass-card rounded-4 border-0 h-100 hover-lift text-center">
+                            <div class="icon-circle bg-primary-alpha text-primary mb-4 rounded-circle d-inline-flex align-items-center justify-content-center fs-1 shadow-glow"
+                                style="width: 80px; height: 80px;">
+                                <i class="bi bi-universal-access"></i>
+                            </div>
+                            <h4 class="fw-bold text-white mb-3 fs-5">Premium Gear</h4>
+                            <p class="text-light-muted mb-0 small">Rental of flight suit, helmet, safety goggles, and ear protection is fully covered.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 300ms;">
+                        <div class="p-5 glass-card rounded-4 border-0 h-100 hover-lift text-center">
+                            <div class="icon-circle bg-primary-alpha text-primary mb-4 rounded-circle d-inline-flex align-items-center justify-content-center fs-1 shadow-glow"
+                                style="width: 80px; height: 80px;">
+                                <i class="bi bi-award"></i>
+                            </div>
+                            <h4 class="fw-bold text-white mb-3 fs-5">Flight Certificate</h4>
+                            <p class="text-light-muted mb-0 small">A personalized certificate of flight completion signed by your flight instructor.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 400ms;">
+                        <div class="p-5 glass-card rounded-4 border-0 h-100 hover-lift text-center">
+                            <div class="icon-circle bg-primary-alpha text-primary mb-4 rounded-circle d-inline-flex align-items-center justify-content-center fs-1 shadow-glow"
+                                style="width: 80px; height: 80px;">
+                                <i class="bi bi-safe"></i>
+                            </div>
+                            <h4 class="fw-bold text-white mb-3 fs-5">Locker Rental</h4>
+                            <p class="text-light-muted mb-0 small">Free access to secure lockers to protect your personal items during your flight.</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <!-- Section 3: Safety Guidelines -->
+        <section id="safety-guidelines-section" class="py-10 bg-darker border-top border-secondary">
+            <div class="container">
+                <div class="text-center mb-5 pb-3 reveal-up">
+                    <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">Fly Safe</h6>
+                    <h2 class="display-4 fw-bold">Important Safety Guidelines</h2>
+                    <p class="text-light-muted max-w-800 mx-auto mt-2">To ensure a safe environment for all flyers, please review our requirements and restrictions below.</p>
+                </div>
 
-
-    <!-- 5. Call To Action -->
-    <section class="py-10 position-relative cta-section overflow-hidden border-top border-secondary">
-        <div class="container position-relative z-1 text-center reveal-up">
-            <h2 class="display-3 fw-bold mb-4">Ready for Takeoff?</h2>
-            <p class="lead text-light-muted mb-5 max-w-2xl mx-auto">Book your flight today and experience the
-                impossible.</p>
-            <div class="d-flex justify-content-center gap-3 flex-wrap">
-                <a href="pricing.html"
-                    class="btn btn-primary btn-lg px-5 py-3 fs-5 shadow-glow fw-bold rounded-pill">Book Now</a>
-                <a href="contact.html"
-                    class="btn btn-outline-secondary btn-lg px-5 py-3 fs-5 fw-bold rounded-pill">Contact Us</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-darker pt-10 pb-4 position-relative">
-        <div class="container">
-            <div class="row g-5 mb-5 pb-5 border-bottom border-dark">
-                <div class="col-md-6 col-xl-4 pe-xl-5">
-                    <a class="navbar-brand d-inline-flex align-items-center text-decoration-none mb-4" href="index.html">
-                        <i class="bi bi-wind me-2 fs-3 text-primary"></i>
-                        <span class="fs-4 fw-bold text-gradient">AeroFly</span>
-                    </a>
-                    <p class="text-light-muted mb-4 fs-6">Experience the impossible. Premium indoor skydiving facilities
-                        designed for safety, thrills, and unforgettable moments.</p>
-                    <div class="social-links d-flex gap-3">
-                        <a href="#"
-                            class="btn btn-icon btn-outline-secondary rounded-circle text-white border-secondary hover-bg-primary"><i
-                                class="bi bi-instagram fs-5"></i></a>
-                        <a href="#"
-                            class="btn btn-icon btn-outline-secondary rounded-circle text-white border-secondary hover-bg-primary"><i
-                                class="bi bi-facebook fs-5"></i></a>
-                        <a href="#"
-                            class="btn btn-icon btn-outline-secondary rounded-circle text-white border-secondary hover-bg-primary"><i
-                                class="bi bi-tiktok fs-5"></i></a>
-                        <a href="#"
-                            class="btn btn-icon btn-outline-secondary rounded-circle text-white border-secondary hover-bg-primary"><i
-                                class="bi bi-youtube fs-5"></i></a>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 100ms;">
+                        <div class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
+                            <div class="fs-1 text-primary mb-3"><i class="bi bi-person-check"></i></div>
+                            <h5 class="fw-bold text-white mb-2">Age Restriction</h5>
+                            <p class="text-light-muted mb-0 small">Flyers must be at least <strong>3 years of age</strong> or older. Children under 18 require signed parental consent.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 200ms;">
+                        <div class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
+                            <div class="fs-1 text-primary mb-3"><i class="bi bi-speedometer"></i></div>
+                            <h5 class="fw-bold text-white mb-2">Weight Limits</h5>
+                            <p class="text-light-muted mb-0 small">Maximum weight limit is <strong>260 lbs (117 kg)</strong>. Please contact us in advance if weighing between 260-300 lbs.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 300ms;">
+                        <div class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
+                            <div class="fs-1 text-primary mb-3"><i class="bi bi-heart-pulse"></i></div>
+                            <h5 class="fw-bold text-white mb-2">Physical Health</h5>
+                            <p class="text-light-muted mb-0 small">Cannot fly if pregnant, or if you have previously sustained a <strong>shoulder dislocation</strong> or severe neck injury.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 400ms;">
+                        <div class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
+                            <div class="fs-1 text-primary mb-3"><i class="bi bi-universal-access"></i></div>
+                            <h5 class="fw-bold text-white mb-2">Required Clothing</h5>
+                            <p class="text-light-muted mb-0 small">Wear comfortable clothes and <strong>lace-up, well-fitting sneakers</strong>. Loose collars, skirts, and jewelry are prohibited.</p>
+                        </div>
                     </div>
                 </div>
-                <div class="col-md-6 col-xl-2 mt-5 mt-md-0 mt-xl-5">
-                    <h5 class="text-white fw-bold mb-4 fs-4">Quick Links</h5>
-                    <ul class="list-unstyled footer-links">
-                        <li class="mb-3"><a href="index.html#about"
-                                class="text-light-muted text-decoration-none hover-text-primary transition-all">About
-                                Us</a></li>
-                        <li class="mb-3"><a href="pricing.html"
-                                class="text-light-muted text-decoration-none hover-text-primary transition-all">Pricing
-                                & Packages</a></li>
-                        <li class="mb-3"><a href="about.html"
-                                class="text-light-muted text-decoration-none hover-text-primary transition-all">About Us
-                                Detail</a></li>
-                        <li class="mb-3"><a href="#"
-                                class="text-light-muted text-decoration-none hover-text-primary transition-all">Waivers</a>
-                        </li>
-                        <li class="mb-3"><a href="#"
-                                class="text-light-muted text-decoration-none hover-text-primary transition-all">Gift
-                                Cards</a></li>
-                    </ul>
+            </div>
+        </section>
+
+
+        <!-- 3. Video Testimonials (Reused) -->
+        <section class="py-10 bg-darker">
+            <div class="container">
+                <div class="row align-items-center mb-5 pb-3 reveal-up">
+                    <div class="col-md-8">
+                        <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">Flyer Stories</h6>
+                        <h2 class="display-4 fw-bold">Watch The Action</h2>
+                    </div>
+                    <div class="col-md-4 text-md-end mt-4 mt-md-0">
+                        <a href="gallery.html" class="btn btn-outline-primary fw-bold">View Full Gallery</a>
+                    </div>
                 </div>
-                <div class="col-md-6 col-xl-3 mt-5">
-                    <h5 class="text-white fw-bold mb-4 fs-4">Contact Info</h5>
-                    <ul class="list-unstyled text-light-muted">
-                        <li class="mb-4 d-flex align-items-start"><i class="bi bi-geo-alt fs-5 text-primary me-3"></i>
-                            <span>123 Skydiving Lane,<br>Adventure City, AC 90210</span></li>
-                        <li class="mb-4 d-flex align-items-center"><i
-                                class="bi bi-telephone fs-5 text-primary me-3"></i> <span>(555) 123-4567</span></li>
-                        <li class="mb-4 d-flex align-items-center"><i class="bi bi-envelope fs-5 text-primary me-3"></i>
-                            <span>fly@aerofly.com</span></li>
-                    </ul>
-                </div>
-                <div class="col-md-6 col-xl-3 mt-5">
-                    <h5 class="fw-bold mb-4 fs-5" style="color: var(--text-main);">Newsletter</h5>
-                    <p class="text-light-muted mb-4">Subscribe for exclusive offers and flight tips.</p>
-                    <form class="d-flex flex-column gap-3" action="#" method="POST">
-                        <input type="email" class="bg-transparent border-0 border-bottom border-secondary py-2 px-1 text-main-theme" placeholder="Email address" style="outline: none; color: var(--text-main);" required>
-                        <button type="submit" class="btn btn-primary fw-bold py-2.5 w-100">Subscribe</button>
-                    </form>
+
+                <div class="row g-4">
+                    <div class="col-md-6 reveal-up" style="transition-delay: 100ms;">
+                        <div
+                            class="video-card rounded-4 overflow-hidden position-relative hover-lift cursor-pointer shadow-lg border border-secondary">
+                            <img src="assets/images/pro_flyer.png" alt="Pro Flyer Video"
+                                class="img-fluid w-100 object-fit-cover"
+                                style="height: 400px; filter: brightness(0.6);">
+                            <div class="video-overlay position-absolute top-50 start-50 translate-middle">
+                                <div class="play-btn bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-glow"
+                                    style="width: 80px; height: 80px; transition: all 0.3s ease;">
+                                    <i class="bi bi-play-fill fs-1 ms-1"></i>
+                                </div>
+                            </div>
+                            <div class="video-info position-absolute bottom-0 start-0 w-100 p-4"
+                                style="background: linear-gradient(to top, rgba(2,6,23,0.9) 0%, rgba(2,6,23,0) 100%);">
+                                <h4 class="text-white fw-bold mb-1">Advanced Dynamic Flying</h4>
+                                <p class="text-accent mb-0 fw-medium">Pro Session</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 reveal-up" style="transition-delay: 200ms;">
+                        <div
+                            class="video-card rounded-4 overflow-hidden position-relative hover-lift cursor-pointer shadow-lg border border-secondary">
+                            <img src="assets/images/first_timer_flyer.png" alt="First Timer Video"
+                                class="img-fluid w-100 object-fit-cover"
+                                style="height: 400px; filter: brightness(0.6);">
+                            <div class="video-overlay position-absolute top-50 start-50 translate-middle">
+                                <div class="play-btn bg-primary text-white rounded-circle d-flex align-items-center justify-content-center shadow-glow"
+                                    style="width: 80px; height: 80px; transition: all 0.3s ease;">
+                                    <i class="bi bi-play-fill fs-1 ms-1"></i>
+                                </div>
+                            </div>
+                            <div class="video-info position-absolute bottom-0 start-0 w-100 p-4"
+                                style="background: linear-gradient(to top, rgba(2,6,23,0.9) 0%, rgba(2,6,23,0) 100%);">
+                                <h4 class="text-white fw-bold mb-1">My First Flight!</h4>
+                                <p class="text-accent mb-0 fw-medium">First Time Flyer</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
-                <p class="text-muted mb-3 mb-md-0">&copy; 2026 AeroFly Indoor Skydiving. All rights reserved.</p>
-                <div class="d-flex gap-4">
-                    <a href="#" class="text-muted text-decoration-none hover-text-white transition-all">Privacy
-                        Policy</a>
-                    <a href="#" class="text-muted text-decoration-none hover-text-white transition-all">Terms of
-                        Service</a>
+
+
+        <!-- 5. Call To Action -->
+        <section class="py-10 position-relative cta-section overflow-hidden border-top border-secondary">
+            <div class="container position-relative z-1 text-center reveal-up">
+                <h2 class="display-3 fw-bold mb-4">Ready for Takeoff?</h2>
+                <p class="lead text-light-muted mb-5 max-w-2xl mx-auto">Book your flight today and experience the
+                    impossible.</p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="pricing.html"
+                        class="btn btn-primary btn-lg px-5 py-3 fs-5 shadow-glow fw-bold rounded-pill">Book Now</a>
+                    <a href="contact.html"
+                        class="btn btn-outline-secondary btn-lg px-5 py-3 fs-5 fw-bold rounded-pill">Contact Us</a>
                 </div>
             </div>
-        </div>
-        <button id="backToTop"
-            class="btn btn-primary rounded-circle shadow-glow position-fixed bottom-0 end-0 m-4 me-xl-5 mb-xl-5 d-flex align-items-center justify-content-center"
-            style="width: 50px; height: 50px; opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 9999;"
-            aria-label="Back to top">
-            <i class="bi bi-arrow-up fs-4"></i>
-        </button>
-    </footer>
+        </section>
 
-    <!-- Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Footer -->
+        <footer class="bg-darker pt-10 pb-4 position-relative">
+            <div class="container">
+                <div class="row g-5 mb-5 pb-5 border-bottom border-dark">
+                    <div class="col-md-6 col-xl-4 pe-xl-5">
+                        <a class="navbar-brand d-inline-flex align-items-center text-decoration-none mb-4"
+                            href="index.html">
+                            <i class="bi bi-wind me-2 fs-3 text-primary"></i>
+                            <span class="fs-4 fw-bold text-gradient">AeroFly</span>
+                        </a>
+                        <p class="text-light-muted mb-4 fs-6">Experience the impossible. Premium indoor skydiving
+                            facilities
+                            designed for safety, thrills, and unforgettable moments.</p>
+                        <div class="social-links d-flex gap-3">
+                            <a href="#"
+                                class="btn btn-icon btn-outline-secondary rounded-circle text-white border-secondary hover-bg-primary"><i
+                                    class="bi bi-instagram fs-5"></i></a>
+                            <a href="#"
+                                class="btn btn-icon btn-outline-secondary rounded-circle text-white border-secondary hover-bg-primary"><i
+                                    class="bi bi-facebook fs-5"></i></a>
+                            <a href="#"
+                                class="btn btn-icon btn-outline-secondary rounded-circle text-white border-secondary hover-bg-primary"><i
+                                    class="bi bi-tiktok fs-5"></i></a>
+                            <a href="#"
+                                class="btn btn-icon btn-outline-secondary rounded-circle text-white border-secondary hover-bg-primary"><i
+                                    class="bi bi-youtube fs-5"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-xl-2 mt-5 mt-md-0 mt-xl-5">
+                        <h5 class="text-white fw-bold mb-4 fs-4">Quick Links</h5>
+                        <ul class="list-unstyled footer-links">
+                            <li class="mb-3"><a href="index.html#about"
+                                    class="text-light-muted text-decoration-none hover-text-primary transition-all">About
+                                    Us</a></li>
+                            <li class="mb-3"><a href="pricing.html"
+                                    class="text-light-muted text-decoration-none hover-text-primary transition-all">Pricing
+                                    & Packages</a></li>
+                            <li class="mb-3"><a href="about.html"
+                                    class="text-light-muted text-decoration-none hover-text-primary transition-all">About
+                                    Us
+                                    Detail</a></li>
+                            <li class="mb-3"><a href="#"
+                                    class="text-light-muted text-decoration-none hover-text-primary transition-all">Waivers</a>
+                            </li>
+                            <li class="mb-3"><a href="#"
+                                    class="text-light-muted text-decoration-none hover-text-primary transition-all">Gift
+                                    Cards</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 col-xl-3 mt-5">
+                        <h5 class="text-white fw-bold mb-4 fs-4">Contact Info</h5>
+                        <ul class="list-unstyled text-light-muted">
+                            <li class="mb-4 d-flex align-items-start"><i
+                                    class="bi bi-geo-alt fs-5 text-primary me-3"></i>
+                                <span>123 Skydiving Lane,<br>Adventure City, AC 90210</span>
+                            </li>
+                            <li class="mb-4 d-flex align-items-center"><i
+                                    class="bi bi-telephone fs-5 text-primary me-3"></i> <span>(555) 123-4567</span></li>
+                            <li class="mb-4 d-flex align-items-center"><i
+                                    class="bi bi-envelope fs-5 text-primary me-3"></i>
+                                <span>fly@aerofly.com</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 col-xl-3 mt-5">
+                        <h5 class="fw-bold mb-4 fs-5" style="color: var(--text-main);">Newsletter</h5>
+                        <p class="text-light-muted mb-4">Subscribe for exclusive offers and flight tips.</p>
+                        <form class="d-flex flex-column gap-3" action="#" method="POST">
+                            <input type="email"
+                                class="bg-transparent border-0 border-bottom border-secondary py-2 px-1 text-main-theme"
+                                placeholder="Email address" style="outline: none; color: var(--text-main);" required>
+                            <button type="submit" class="btn btn-primary fw-bold py-2.5 w-100">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
 
-    <!-- Custom JS -->
-    <script src="assets/js/main.js"></script>
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                    <p class="text-muted mb-3 mb-md-0">&copy; 2026 AeroFly Indoor Skydiving. All rights reserved.</p>
+                    <div class="d-flex gap-4">
+                        <a href="#" class="text-muted text-decoration-none hover-text-white transition-all">Privacy
+                            Policy</a>
+                        <a href="#" class="text-muted text-decoration-none hover-text-white transition-all">Terms of
+                            Service</a>
+                    </div>
+                </div>
+            </div>
+            <button id="backToTop"
+                class="btn btn-primary rounded-circle shadow-glow position-fixed bottom-0 end-0 m-4 me-xl-5 mb-xl-5 d-flex align-items-center justify-content-center"
+                style="width: 50px; height: 50px; opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 9999;"
+                aria-label="Back to top">
+                <i class="bi bi-arrow-up fs-4"></i>
+            </button>
+        </footer>
+
+        <!-- Bootstrap Bundle with Popper -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Custom JS -->
+        <script src="assets/js/main.js"></script>
 </body>
 
 </html>

@@ -2907,3 +2907,64 @@ html[dir="rtl"] .telemetry-panel h4 .bi {
 .feature-icon-card i {
     text-align: center !important;
 }
+
+/* --- I. CUSTOM TYPOGRAPHY SPECIFICATION (EXCLUDING HEADER & FOOTER) --- */
+
+/* H1 (Page Title) */
+h1:not(nav *):not(.navbar *):not(footer *),
+.h1:not(nav *):not(.navbar *):not(footer *),
+.display-1:not(nav *):not(.navbar *):not(footer *),
+.display-2:not(nav *):not(.navbar *):not(footer *) {
+    font-size: clamp(3.5rem, 5vw, 5rem) !important;
+    font-weight: 580 !important;
+}
+
+/* H2 (Section Heading) */
+h2:not(nav *):not(.navbar *):not(footer *),
+.h2:not(nav *):not(.navbar *):not(footer *),
+.display-3:not(nav *):not(.navbar *):not(footer *),
+.display-4:not(nav *):not(.navbar *):not(footer *) {
+    font-size: clamp(2rem, 4vw, 3.5rem) !important;
+    font-weight: 540 !important;
+}
+
+/* H3 (Card Heading) */
+h3:not(nav *):not(.navbar *):not(footer *),
+.h3:not(nav *):not(.navbar *):not(footer *),
+.display-5:not(nav *):not(.navbar *):not(footer *),
+.display-6:not(nav *):not(.navbar *):not(footer *) {
+    font-size: clamp(1.75rem, 3vw, 2.25rem) !important;
+    font-weight: 520 !important;
+}
+
+/* H4 / H5 / H6 (Subheading level) */
+h4:not(nav *):not(.navbar *):not(footer *),
+.h4:not(nav *):not(.navbar *):not(footer *) {
+    font-size: clamp(1.4rem, 2.2vw, 1.75rem) !important;
+    font-weight: 500 !important;
+}
+
+h5:not(nav *):not(.navbar *):not(footer *),
+.h5:not(nav *):not(.navbar *):not(footer *) {
+    font-size: clamp(1.2rem, 1.8vw, 1.45rem) !important;
+    font-weight: 500 !important;
+}
+
+h6:not(nav *):not(.navbar *):not(footer *),
+.h6:not(nav *):not(.navbar *):not(footer *) {
+    font-size: clamp(0.9rem, 1.4vw, 1.1rem) !important;
+    font-weight: 500 !important;
+}
+
+/* Body/Paragraph */
+p:not(nav *):not(.navbar *):not(footer *),
+.lead:not(nav *):not(.navbar *):not(footer *) {
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem) !important;
+    font-weight: 420 !important;
+}
+
+/* Buttons */
+.btn:not(nav *):not(.navbar *):not(footer *) {
+    font-size: clamp(0.9rem, 1.5vw, 1.2rem) !important;
+    font-weight: 520 !important;
+}
