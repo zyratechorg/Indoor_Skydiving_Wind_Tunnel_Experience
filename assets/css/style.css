@@ -577,9 +577,18 @@ body.offcanvas-open {
 /* Hero Section */
 .hero-section {
     position: relative;
-    min-height: 100vh;
-    padding-top: 80px;
+    min-height: 80vh;
+    padding-top: 100px;
+    padding-bottom: 60px;
     overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    .hero-section {
+        min-height: auto !important;
+        padding-top: 140px !important;
+        padding-bottom: 80px !important;
+    }
 }
 
 .hero-video-wrapper {

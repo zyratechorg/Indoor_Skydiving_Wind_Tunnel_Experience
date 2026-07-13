@@ -124,25 +124,32 @@
             border-bottom-right-radius: 0.75rem !important;
         }
 
-        /* RTL: input-group — flip order so eye button is on the LEFT */
-        html[dir="rtl"] .input-group {
-            flex-direction: row-reverse;
-        }
+
 
         /* RTL: border-radius swap for input inside input-group */
         html[dir="rtl"] .input-group > .form-control {
-            border-top-left-radius: 0.75rem !important;
-            border-bottom-left-radius: 0.75rem !important;
-            border-top-right-radius: 0 !important;
-            border-bottom-right-radius: 0 !important;
+            border-top-left-radius: 0 !important;
+            border-bottom-left-radius: 0 !important;
+            border-top-right-radius: 0.75rem !important;
+            border-bottom-right-radius: 0.75rem !important;
         }
 
         /* RTL: border-radius swap for eye-toggle button inside input-group */
         html[dir="rtl"] .input-group > .btn {
-            border-top-right-radius: 0.75rem !important;
-            border-bottom-right-radius: 0.75rem !important;
-            border-top-left-radius: 0 !important;
-            border-bottom-left-radius: 0 !important;
+            border-top-right-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+            border-top-left-radius: 0.75rem !important;
+            border-bottom-left-radius: 0.75rem !important;
+        }
+
+        /* RTL: brand logo flex direction flip */
+        html[dir="rtl"] .text-center a.d-inline-flex {
+            flex-direction: row-reverse !important;
+        }
+
+        html[dir="rtl"] .text-center a.d-inline-flex i {
+            margin-right: 0 !important;
+            margin-left: 0.5rem !important;
         }
 
         /* RTL: form-check — align checkbox to the right */

@@ -182,6 +182,20 @@
             border-color: var(--primary) !important;
             box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.15) !important;
         }
+
+        /* RTL overrides for Session Duration section */
+        html[dir="rtl"] h3.d-flex.align-items-center {
+            flex-direction: row-reverse !important;
+            justify-content: flex-start !important;
+        }
+        html[dir="rtl"] h3.d-flex.align-items-center i {
+            margin-right: 0 !important;
+            margin-left: 0.5rem !important;
+        }
+        html[dir="rtl"] .border-start.border-secondary .position-absolute.bg-primary.rounded-circle {
+            left: auto !important;
+            right: -30px !important;
+        }
     </style>
 
     <!-- Favicon -->
@@ -242,8 +256,8 @@
     </nav>
 
     <!-- 1. Split Hero Section (Home 2 Variation) -->
-    <section class="hero-section bg-darker pb-5 position-relative overflow-hidden" style="min-height: 85vh;">
-        <div class="container position-relative" style="z-index: 1; padding-top: 1.25rem;">
+    <section class="hero-section bg-darker d-flex align-items-center position-relative overflow-hidden">
+        <div class="container position-relative" style="z-index: 1;">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6 reveal-left">
                     <span
@@ -275,7 +289,7 @@
                 </div>
                 <div class="col-lg-6 reveal-right">
                     <div class="hero-img-wrapper">
-                        <img src="assets/images/hero_wind_tunnel.png" alt="Indoor Skydiving Experience"
+                        <img src="assets/images/home21.jpg" alt="Indoor Skydiving Experience"
                             class="img-fluid w-100 rounded-4" style="height: 450px; object-fit: cover;">
 
                         <!-- Floating Badge -->
@@ -796,9 +810,10 @@
                 <div class="text-center mb-5 pb-3 reveal-up">
                     <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">Plan Your Visit</h6>
                     <h2 class="display-4 fw-bold">How to Book & What to Expect</h2>
-                    <p class="text-light-muted max-w-800 mx-auto mt-2">Follow our simple booking steps and prepare for a seamless flight experience.</p>
+                    <p class="text-light-muted max-w-800 mx-auto mt-2">Follow our simple booking steps and prepare for a
+                        seamless flight experience.</p>
                 </div>
-                
+
                 <div class="row g-5 align-items-stretch">
                     <!-- Left: Booking Steps -->
                     <div class="col-lg-6 reveal-left">
@@ -809,7 +824,8 @@
                                         style="width: 40px; height: 40px; flex-shrink: 0;">1</div>
                                     <h5 class="fw-bold text-white mb-0">Choose Your Flight Package</h5>
                                 </div>
-                                <p class="text-light-muted mb-0 ms-5">Select from our Beginner, Adventure, or Pro Coaching options tailored to your experience level.</p>
+                                <p class="text-light-muted mb-0 ms-5">Select from our Beginner, Adventure, or Pro
+                                    Coaching options tailored to your experience level.</p>
                             </div>
                             <div class="p-4 rounded-4 glass-card border border-secondary hover-lift">
                                 <div class="d-flex gap-3 align-items-center mb-2">
@@ -817,7 +833,8 @@
                                         style="width: 40px; height: 40px; flex-shrink: 0;">2</div>
                                     <h5 class="fw-bold text-white mb-0">Reserve Your Slot Online</h5>
                                 </div>
-                                <p class="text-light-muted mb-0 ms-5">Pick a convenient date and time. Pre-booking is highly recommended to secure your flight chamber session.</p>
+                                <p class="text-light-muted mb-0 ms-5">Pick a convenient date and time. Pre-booking is
+                                    highly recommended to secure your flight chamber session.</p>
                             </div>
                             <div class="p-4 rounded-4 glass-card border border-secondary hover-lift">
                                 <div class="d-flex gap-3 align-items-center mb-2">
@@ -825,33 +842,44 @@
                                         style="width: 40px; height: 40px; flex-shrink: 0;">3</div>
                                     <h5 class="fw-bold text-white mb-0">Complete Waiver & Check In</h5>
                                 </div>
-                                <p class="text-light-muted mb-0 ms-5">Fill out your safety waiver online in advance and arrive 45 minutes early for check-in and briefing.</p>
+                                <p class="text-light-muted mb-0 ms-5">Fill out your safety waiver online in advance and
+                                    arrive 45 minutes early for check-in and briefing.</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Right: Session Duration -->
                     <div class="col-lg-6 reveal-right">
-                        <div class="p-5 rounded-4 glass-card border border-secondary h-100 d-flex flex-column justify-content-center">
-                            <h3 class="fw-bold text-white mb-4 d-flex align-items-center"><i class="bi bi-clock text-primary me-2"></i> Session Duration</h3>
-                            <p class="text-light-muted mb-5 fs-5">Your wind tunnel experience is a comprehensive training and flying session. Expect to spend approximately <strong>75 minutes</strong> at our facility:</p>
-                            
+                        <div
+                            class="p-5 rounded-4 glass-card border border-secondary h-100 d-flex flex-column justify-content-center">
+                            <h3 class="fw-bold text-white mb-4 d-flex align-items-center"><i
+                                    class="bi bi-clock text-primary me-2"></i> Session Duration</h3>
+                            <p class="text-light-muted mb-5 fs-5">Your wind tunnel experience is a comprehensive
+                                training and flying session. Expect to spend approximately <strong>75 minutes</strong>
+                                at our facility:</p>
+
                             <!-- Timeline Process -->
                             <div class="position-relative ps-4 border-start border-secondary d-flex flex-column gap-4">
                                 <div class="position-relative">
-                                    <div class="position-absolute bg-primary rounded-circle" style="width: 12px; height: 12px; left: -30px; top: 6px;"></div>
+                                    <div class="position-absolute bg-primary rounded-circle"
+                                        style="width: 12px; height: 12px; left: -30px; top: 6px;"></div>
                                     <h5 class="fw-bold text-white mb-1">Pre-Flight Training (45 mins)</h5>
-                                    <p class="text-light-muted small mb-0">Arrive 45 mins prior to training for check-in, classroom briefing, and safety hand-signal class.</p>
+                                    <p class="text-light-muted small mb-0">Arrive 45 mins prior to training for
+                                        check-in, classroom briefing, and safety hand-signal class.</p>
                                 </div>
                                 <div class="position-relative">
-                                    <div class="position-absolute bg-primary rounded-circle" style="width: 12px; height: 12px; left: -30px; top: 6px;"></div>
+                                    <div class="position-absolute bg-primary rounded-circle"
+                                        style="width: 12px; height: 12px; left: -30px; top: 6px;"></div>
                                     <h5 class="fw-bold text-white mb-1">Gear Up & Prepare (15 mins)</h5>
-                                    <p class="text-light-muted small mb-0">Fit your professional suit, helmet, goggles, and sound-dampening earplugs.</p>
+                                    <p class="text-light-muted small mb-0">Fit your professional suit, helmet, goggles,
+                                        and sound-dampening earplugs.</p>
                                 </div>
                                 <div class="position-relative">
-                                    <div class="position-absolute bg-primary rounded-circle" style="width: 12px; height: 12px; left: -30px; top: 6px;"></div>
+                                    <div class="position-absolute bg-primary rounded-circle"
+                                        style="width: 12px; height: 12px; left: -30px; top: 6px;"></div>
                                     <h5 class="fw-bold text-white mb-1">Flight Time & Debrief (15 mins)</h5>
-                                    <p class="text-light-muted small mb-0">Enter the flight chamber for your sessions with the instructor, followed by video reviews.</p>
+                                    <p class="text-light-muted small mb-0">Enter the flight chamber for your sessions
+                                        with the instructor, followed by video reviews.</p>
                                 </div>
                             </div>
                         </div>
@@ -866,7 +894,8 @@
                 <div class="text-center mb-5 pb-3 reveal-up">
                     <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">All-Inclusive</h6>
                     <h2 class="display-4 fw-bold">What's Included</h2>
-                    <p class="text-light-muted max-w-800 mx-auto mt-2">Every flight package includes everything you need for a safe and unforgettable flight experience.</p>
+                    <p class="text-light-muted max-w-800 mx-auto mt-2">Every flight package includes everything you need
+                        for a safe and unforgettable flight experience.</p>
                 </div>
 
                 <div class="row g-4">
@@ -877,7 +906,8 @@
                                 <i class="bi bi-shield-check"></i>
                             </div>
                             <h4 class="fw-bold text-white mb-3 fs-5">1-on-1 Instructor</h4>
-                            <p class="text-light-muted mb-0 small">Personalized guidance inside the wind tunnel from a certified flight coach.</p>
+                            <p class="text-light-muted mb-0 small">Personalized guidance inside the wind tunnel from a
+                                certified flight coach.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 200ms;">
@@ -887,7 +917,8 @@
                                 <i class="bi bi-universal-access"></i>
                             </div>
                             <h4 class="fw-bold text-white mb-3 fs-5">Premium Gear</h4>
-                            <p class="text-light-muted mb-0 small">Rental of flight suit, helmet, safety goggles, and ear protection is fully covered.</p>
+                            <p class="text-light-muted mb-0 small">Rental of flight suit, helmet, safety goggles, and
+                                ear protection is fully covered.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 300ms;">
@@ -897,7 +928,8 @@
                                 <i class="bi bi-award"></i>
                             </div>
                             <h4 class="fw-bold text-white mb-3 fs-5">Flight Certificate</h4>
-                            <p class="text-light-muted mb-0 small">A personalized certificate of flight completion signed by your flight instructor.</p>
+                            <p class="text-light-muted mb-0 small">A personalized certificate of flight completion
+                                signed by your flight instructor.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 400ms;">
@@ -907,7 +939,8 @@
                                 <i class="bi bi-safe"></i>
                             </div>
                             <h4 class="fw-bold text-white mb-3 fs-5">Locker Rental</h4>
-                            <p class="text-light-muted mb-0 small">Free access to secure lockers to protect your personal items during your flight.</p>
+                            <p class="text-light-muted mb-0 small">Free access to secure lockers to protect your
+                                personal items during your flight.</p>
                         </div>
                     </div>
                 </div>
@@ -920,36 +953,46 @@
                 <div class="text-center mb-5 pb-3 reveal-up">
                     <h6 class="text-secondary fw-bold text-uppercase mb-2 tracking-wide">Fly Safe</h6>
                     <h2 class="display-4 fw-bold">Important Safety Guidelines</h2>
-                    <p class="text-light-muted max-w-800 mx-auto mt-2">To ensure a safe environment for all flyers, please review our requirements and restrictions below.</p>
+                    <p class="text-light-muted max-w-800 mx-auto mt-2">To ensure a safe environment for all flyers,
+                        please review our requirements and restrictions below.</p>
                 </div>
 
                 <div class="row g-4">
                     <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 100ms;">
-                        <div class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
+                        <div
+                            class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
                             <div class="fs-1 text-primary mb-3"><i class="bi bi-person-check"></i></div>
                             <h5 class="fw-bold text-white mb-2">Age Restriction</h5>
-                            <p class="text-light-muted mb-0 small">Flyers must be at least <strong>3 years of age</strong> or older. Children under 18 require signed parental consent.</p>
+                            <p class="text-light-muted mb-0 small">Flyers must be at least <strong>3 years of
+                                    age</strong> or older. Children under 18 require signed parental consent.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 200ms;">
-                        <div class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
+                        <div
+                            class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
                             <div class="fs-1 text-primary mb-3"><i class="bi bi-speedometer"></i></div>
                             <h5 class="fw-bold text-white mb-2">Weight Limits</h5>
-                            <p class="text-light-muted mb-0 small">Maximum weight limit is <strong>260 lbs (117 kg)</strong>. Please contact us in advance if weighing between 260-300 lbs.</p>
+                            <p class="text-light-muted mb-0 small">Maximum weight limit is <strong>260 lbs (117
+                                    kg)</strong>. Please contact us in advance if weighing between 260-300 lbs.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 300ms;">
-                        <div class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
+                        <div
+                            class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
                             <div class="fs-1 text-primary mb-3"><i class="bi bi-heart-pulse"></i></div>
                             <h5 class="fw-bold text-white mb-2">Physical Health</h5>
-                            <p class="text-light-muted mb-0 small">Cannot fly if pregnant, or if you have previously sustained a <strong>shoulder dislocation</strong> or severe neck injury.</p>
+                            <p class="text-light-muted mb-0 small">Cannot fly if pregnant, or if you have previously
+                                sustained a <strong>shoulder dislocation</strong> or severe neck injury.</p>
                         </div>
                     </div>
                     <div class="col-md-6 col-lg-3 reveal-up" style="transition-delay: 400ms;">
-                        <div class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
+                        <div
+                            class="p-4 rounded-4 glass-card border border-secondary h-100 hover-lift d-flex flex-column align-items-center text-center">
                             <div class="fs-1 text-primary mb-3"><i class="bi bi-universal-access"></i></div>
                             <h5 class="fw-bold text-white mb-2">Required Clothing</h5>
-                            <p class="text-light-muted mb-0 small">Wear comfortable clothes and <strong>lace-up, well-fitting sneakers</strong>. Loose collars, skirts, and jewelry are prohibited.</p>
+                            <p class="text-light-muted mb-0 small">Wear comfortable clothes and <strong>lace-up,
+                                    well-fitting sneakers</strong>. Loose collars, skirts, and jewelry are prohibited.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -974,7 +1017,7 @@
                     <div class="col-md-6 reveal-up" style="transition-delay: 100ms;">
                         <div
                             class="video-card rounded-4 overflow-hidden position-relative hover-lift cursor-pointer shadow-lg border border-secondary">
-                            <img src="assets/images/pro_flyer.png" alt="Pro Flyer Video"
+                            <img src="assets/images/hom211.jpg" alt="Pro Flyer Video"
                                 class="img-fluid w-100 object-fit-cover"
                                 style="height: 400px; filter: brightness(0.6);">
                             <div class="video-overlay position-absolute top-50 start-50 translate-middle">
@@ -993,7 +1036,7 @@
                     <div class="col-md-6 reveal-up" style="transition-delay: 200ms;">
                         <div
                             class="video-card rounded-4 overflow-hidden position-relative hover-lift cursor-pointer shadow-lg border border-secondary">
-                            <img src="assets/images/first_timer_flyer.png" alt="First Timer Video"
+                            <img src="assets/images/hom212.jpg" alt="First Timer Video"
                                 class="img-fluid w-100 object-fit-cover"
                                 style="height: 400px; filter: brightness(0.6);">
                             <div class="video-overlay position-absolute top-50 start-50 translate-middle">
